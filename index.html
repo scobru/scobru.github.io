@@ -437,18 +437,21 @@
       --tilt: -5.5deg;
     }
 
-    .fan-card--linda {
+    .fan-card--linda,
+    .fan-card--viso {
       --fc-bg: var(--color-forest);
       color: var(--color-cream);
       --tilt: -2.5deg;
     }
 
-    .fan-card--linda .fc-tag {
+    .fan-card--linda .fc-tag,
+    .fan-card--viso .fc-tag {
       background: rgba(255, 255, 255, 0.12);
       color: var(--color-cream);
     }
 
-    .fan-card--linda .fc-art {
+    .fan-card--linda .fc-art,
+    .fan-card--viso .fc-art {
       background: rgba(255, 255, 255, 0.08);
     }
 
@@ -662,6 +665,23 @@
     .intel-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .intel-card--archived {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    .intel-card--archived:hover {
+      opacity: 1;
+    }
+
+    .cat-section-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin: -0.6rem 0 1.25rem;
+      line-height: 1.5;
     }
 
     /* Color morphing on hover */
@@ -1445,7 +1465,7 @@
           generativa.
         </p>
         <div class="hero-actions">
-          <a href="#catalog" class="btn-primary" data-i18n="btnExplore">Esplora Progetti (53)</a>
+          <a href="#catalog" class="btn-primary" data-i18n="btnExplore">Esplora Progetti (54)</a>
           <a href="https://github.com/scobru" target="_blank" rel="noopener" class="btn-secondary">GitHub &rarr;</a>
         </div>
       </div>
@@ -1486,29 +1506,25 @@
               </a>
             </div>
 
-            <!-- 2. Linda -->
+            <!-- 2. Viso -->
             <div>
-              <a href="https://linda.scobrudot.dev/" target="_blank" rel="noopener" class="fan-card fan-card--linda">
+              <a href="https://github.com/scobru/viso" target="_blank" rel="noopener" class="fan-card fan-card--viso">
                 <div class="fc-top">
-                  <span class="fc-tag">P2P MESSENGER</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('linda', 0);">⤢</button>
+                  <span class="fc-tag">IDENTITY</span>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('viso', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Linda</div>
-                  <p class="fc-claim" data-i18n="claimLinda">Messaggistica cifrata P2P serverless su stack Holepunch.
+                  <div class="fc-name">Viso</div>
+                  <p class="fc-claim" data-i18n="claimViso">Un'identità per ogni app Freenet: personas sul tuo nodo, accesso senza condividere chiavi.
                   </p>
                 </div>
                 <div class="fc-art">
-                  <!-- Holepunch P2P Handshake Glyph -->
+                  <!-- Identity persona key glyph -->
                   <svg width="80" height="40" viewBox="0 0 100 40" fill="none">
-                    <circle cx="24" cy="20" r="10" stroke="currentColor" stroke-width="2" />
-                    <circle cx="24" cy="20" r="4" fill="currentColor" />
-                    <circle cx="76" cy="20" r="10" stroke="currentColor" stroke-width="2" />
-                    <circle cx="76" cy="20" r="4" fill="currentColor" />
-                    <path d="M34 20 H66" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" />
-                    <path d="M46 16 L50 20 L46 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                    <path d="M54 16 L50 20 L54 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="34" cy="20" r="10" stroke="currentColor" stroke-width="2" />
+                    <circle cx="34" cy="20" r="3.5" fill="currentColor" />
+                    <path d="M44 20 H78 M68 20 V27 M76 20 V25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                   </svg>
                 </div>
               </a>
@@ -1602,21 +1618,19 @@
         <div class="catalog-toolbar">
           <div class="catalog-filter-group" id="filter-group">
             <span class="catalog-filter-label" data-i18n="filterLabel">// filter:</span>
-            <button class="filter-pill is-active" data-filter="all" type="button" data-i18n="filterAll">[ all (53)
+            <button class="filter-pill is-active" data-filter="all" type="button" data-i18n="filterAll">[ all (54)
               ]</button>
             <button class="filter-pill" data-filter="federated" type="button" data-i18n="filterFederated">[ federated
               (1) ]</button>
-            <button class="filter-pill" data-filter="decentralized" type="button" data-i18n="filterDecentralized">[
-              decentralized (1) ]</button>
             <button class="filter-pill" data-filter="self-hosted" type="button" data-i18n="filterSelfHosted">[ self-hosted (2) ]</button>
-            <button class="filter-pill" data-filter="p2p" type="button" data-i18n="filterP2P">[ p2p apps (6) ]</button>
-            <button class="filter-pill" data-filter="freenet" type="button" data-i18n="filterFreenet">[ freenet (10) ]</button>
+            <button class="filter-pill" data-filter="p2p" type="button" data-i18n="filterP2P">[ p2p apps (3) ]</button>
+            <button class="filter-pill" data-filter="freenet" type="button" data-i18n="filterFreenet">[ freenet (11) ]</button>
             <button class="filter-pill" data-filter="web" type="button" data-i18n="filterWeb">[ web &amp; infra (5)
               ]</button>
             <button class="filter-pill" data-filter="ai" type="button" data-i18n="filterAI">[ ai &amp; agents (3) ]</button>
             <button class="filter-pill" data-filter="audio-instruments" type="button"
               data-i18n="filterAudioInstruments">[ audio-instruments
-              (5) ]</button>
+              (4) ]</button>
             <button class="filter-pill" data-filter="audio-processing" type="button" data-i18n="filterAudioProcessing">[
               audio-processing
               (6) ]</button>
@@ -1624,8 +1638,10 @@
               music (4) ]</button>
             <button class="filter-pill" data-filter="contracts" type="button" data-i18n="filterContracts">[ connect (10)
               ]</button>
+            <button class="filter-pill" data-filter="archive" type="button" data-i18n="filterArchive">[ archive (5)
+              ]</button>
           </div>
-          <span class="catalog-count-badge" id="visible-count">// 53/53 visualizzati</span>
+          <span class="catalog-count-badge" id="visible-count">// 54/54 visualizzati</span>
         </div>
 
         <!-- Category 01a: Federated -->
@@ -1667,51 +1683,11 @@
           </div>
         </div>
 
-        <!-- Category 01b: Decentralized -->
-        <div class="cat-section" data-cat="decentralized">
-          <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secDecentralized">[ 01b // Decentralized ]</span>
-            <span class="catalog-count-badge">1 item</span>
-          </div>
-          <div class="card-grid">
-            <a href="https://nullroute.scobrudot.dev/" target="_blank" rel="noopener"
-              class="intel-card intel-card--dark-teal">
-              <div class="card-top-row">
-                <span class="card-title">Nullroute</span>
-                <div class="card-actions">
-                  <span class="card-src-btn"
-                    onclick="event.stopPropagation(); window.open('https://github.com/scobru/nullroute', '_blank');">&lt;/&gt;</span>
-                </div>
-              </div>
-              <p class="card-desc" data-i18n="descNullroute">EVM stealth payment hub</p>
-              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('nullroute', 0);" title="Visualizza anteprima">
-                <div class="thumb-media-frame">
-                  <img src="screenshots/thumbs/nullroute.png" alt="Nullroute screenshot" class="thumb-img" loading="lazy" />
-                  <div class="thumb-overlay">
-                    <span class="thumb-zoom-badge">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                      <span>zoom</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-bottom-row">
-                <span class="card-kind-badge">WEB3</span>
-                <div class="card-tag-pills">
-                  <span class="tag-mini">#evm</span>
-                  <span class="tag-mini">#stealth-pay</span>
-                </div>
-              </div>
-            </a>
-
-          </div>
-        </div>
-
         <!-- Category 01c: P2P -->
         <div class="cat-section" data-cat="p2p">
           <div class="cat-section-header">
             <span class="cat-section-title" data-i18n="secP2P">[ 01c // P2P ]</span>
-            <span class="catalog-count-badge">6 items</span>
+            <span class="catalog-count-badge">3 items</span>
           </div>
           <div class="card-grid">
             <a href="https://freehole.scobrudot.dev/" target="_blank" rel="noopener"
@@ -1749,53 +1725,6 @@
               </div>
             </a>
 
-            <a href="https://linda.scobrudot.dev/" target="_blank" rel="noopener" class="intel-card intel-card--forest">
-              <div class="card-top-row">
-                <span class="card-title">Linda</span>
-                <div class="card-actions">
-                  <span class="card-src-btn"
-                    onclick="event.stopPropagation(); window.open('https://github.com/scobru/linda', '_blank');">&lt;/&gt;</span>
-                </div>
-              </div>
-              <p class="card-desc" data-i18n="descLinda">Serverless P2P encrypted messenger on Holepunch stack</p>
-              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('linda', 0);" title="Visualizza anteprima">
-                <div class="thumb-media-frame">
-                  <img src="screenshots/thumbs/linda.png" alt="Linda screenshot" class="thumb-img" loading="lazy" />
-                  <div class="thumb-overlay">
-                    <span class="thumb-zoom-badge">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                      <span>zoom</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-bottom-row">
-                <span class="card-kind-badge">MESSENGER</span>
-                <div class="card-tag-pills">
-                  <span class="tag-mini">#holepunch</span>
-                  <span class="tag-mini">#e2ee</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://github.com/scobru/linda-net" target="_blank" rel="noopener"
-              class="intel-card intel-card--sand">
-              <div class="card-top-row">
-                <span class="card-title">Linda Net</span>
-                <div class="card-actions">
-                  <span class="card-src-btn">&lt;/&gt;</span>
-                </div>
-              </div>
-              <p class="card-desc" data-i18n="descLindaNet">Publish a website from a folder and open it from a link: no server, no DNS, over Hyperswarm</p>
-              <div class="card-bottom-row">
-                <span class="card-kind-badge">P2P HOSTING</span>
-                <div class="card-tag-pills">
-                  <span class="tag-mini">#holepunch</span>
-                  <span class="tag-mini">#cli</span>
-                </div>
-              </div>
-            </a>
-
             <a href="https://www.tunecamp.org/sidecamp.html" target="_blank" rel="noopener"
               class="intel-card intel-card--teal" id="card-sidecamp">
               <div class="card-top-row">
@@ -1826,36 +1755,6 @@
                 <div class="card-tag-pills">
                   <span class="tag-mini">#soulseek</span>
                   <span class="tag-mini">#torrents</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://whiterabbit.scobrudot.dev" target="_blank" rel="noopener"
-              class="intel-card intel-card--clay-red">
-              <div class="card-top-row">
-                <span class="card-title">Whiterabbit</span>
-                <div class="card-actions">
-                  <span class="card-src-btn"
-                    onclick="event.stopPropagation(); window.open('https://github.com/scobru/whiterabbit', '_blank');">&lt;/&gt;</span>
-                </div>
-              </div>
-              <p class="card-desc" data-i18n="descWhiterabbit">Ephemeral p2p chat</p>
-              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('whiterabbit', 0);" title="Visualizza anteprima">
-                <div class="thumb-media-frame">
-                  <img src="screenshots/thumbs/whiterabbit.png" alt="Whiterabbit screenshot" class="thumb-img" loading="lazy" />
-                  <div class="thumb-overlay">
-                    <span class="thumb-zoom-badge">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                      <span>zoom</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-bottom-row">
-                <span class="card-kind-badge">EPHEMERAL CHAT</span>
-                <div class="card-tag-pills">
-                  <span class="tag-mini">#zero-log</span>
-                  <span class="tag-mini">#privacy</span>
                 </div>
               </div>
             </a>
@@ -2533,7 +2432,7 @@
         <div class="cat-section" data-cat="audio-instruments">
           <div class="cat-section-header">
             <span class="cat-section-title" data-i18n="secAudio">[ 03 // Audio Instruments ]</span>
-            <span class="catalog-count-badge">5 items</span>
+            <span class="catalog-count-badge">4 items</span>
           </div>
           <div class="card-grid">
             <a href="https://eurydice.scobrudot.dev" target="_blank" rel="noopener" class="intel-card intel-card--sand">
@@ -2694,37 +2593,6 @@
                 <div class="card-tag-pills">
                   <span class="tag-mini">#ephemeral</span>
                   <span class="tag-mini">#midi</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://onepick.scobrudot.dev/" target="_blank" rel="noopener"
-              class="intel-card intel-card--forest">
-              <div class="card-top-row">
-                <span class="card-title">Onepick</span>
-                <div class="card-actions">
-                  <span class="card-src-btn"
-                    onclick="event.stopPropagation(); window.open('https://github.com/scobru/onepick', '_blank');">&lt;/&gt;</span>
-                </div>
-              </div>
-              <p class="card-desc" data-i18n="descOnepick">Decentralized analog P2P radio &amp; culture frequency on Zen
-              </p>
-              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('onepick', 0);" title="Visualizza anteprima">
-                <div class="thumb-media-frame">
-                  <img src="screenshots/thumbs/onepick.png" alt="Onepick screenshot" class="thumb-img" loading="lazy" />
-                  <div class="thumb-overlay">
-                    <span class="thumb-zoom-badge">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                      <span>zoom</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-bottom-row">
-                <span class="card-kind-badge">P2P RADIO</span>
-                <div class="card-tag-pills">
-                  <span class="tag-mini">#radio</span>
-                  <span class="tag-mini">#zen</span>
                 </div>
               </div>
             </a>
@@ -3086,6 +2954,150 @@
             </a>
           </div>
         </div>
+
+        <!-- Category 06: Archive -->
+        <div class="cat-section" data-cat="archive" id="archive">
+          <div class="cat-section-header">
+            <span class="cat-section-title" data-i18n="secArchive">[ 06 // Archive ]</span>
+            <span class="catalog-count-badge">5 items</span>
+          </div>
+          <p class="cat-section-note" data-i18n="secArchiveNote">Unmaintained / legacy experiments kept for historical reference (superseded by Freenet &amp; post-quantum work).</p>
+          <div class="card-grid">
+            <a href="https://github.com/scobru/nullroute" target="_blank" rel="noopener"
+              class="intel-card intel-card--archived intel-card--warm-grey">
+              <div class="card-top-row">
+                <span class="card-title">Nullroute</span>
+                <div class="card-actions">
+                  <span class="card-src-btn">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descNullroute">EVM stealth payment hub</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('nullroute', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/nullroute.png" alt="Nullroute screenshot" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">ARCHIVED · WEB3</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#evm</span>
+                  <span class="tag-mini">#stealth-pay</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://github.com/scobru/linda" target="_blank" rel="noopener"
+              class="intel-card intel-card--archived intel-card--warm-grey">
+              <div class="card-top-row">
+                <span class="card-title">Linda</span>
+                <div class="card-actions">
+                  <span class="card-src-btn">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descLinda">Serverless P2P encrypted messenger on Holepunch stack</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('linda', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/linda.png" alt="Linda screenshot" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">ARCHIVED · MESSENGER</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#holepunch</span>
+                  <span class="tag-mini">#legacy</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://github.com/scobru/linda-net" target="_blank" rel="noopener"
+              class="intel-card intel-card--archived intel-card--warm-grey">
+              <div class="card-top-row">
+                <span class="card-title">Linda Net</span>
+                <div class="card-actions">
+                  <span class="card-src-btn">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descLindaNet">Publish a website from a folder and open it from a link: no server, no DNS, over Hyperswarm</p>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">ARCHIVED · P2P HOSTING</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#holepunch</span>
+                  <span class="tag-mini">#cli</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://github.com/scobru/whiterabbit" target="_blank" rel="noopener"
+              class="intel-card intel-card--archived intel-card--warm-grey">
+              <div class="card-top-row">
+                <span class="card-title">Whiterabbit</span>
+                <div class="card-actions">
+                  <span class="card-src-btn">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descWhiterabbit">Ephemeral p2p chat</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('whiterabbit', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/whiterabbit.png" alt="Whiterabbit screenshot" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">ARCHIVED · EPHEMERAL CHAT</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#zero-log</span>
+                  <span class="tag-mini">#legacy</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://github.com/scobru/onepick" target="_blank" rel="noopener"
+              class="intel-card intel-card--archived intel-card--warm-grey">
+              <div class="card-top-row">
+                <span class="card-title">Onepick</span>
+                <div class="card-actions">
+                  <span class="card-src-btn">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descOnepick">Decentralized analog P2P radio &amp; culture frequency on Zen</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('onepick', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/onepick.png" alt="Onepick screenshot" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">ARCHIVED · P2P RADIO</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#radio</span>
+                  <span class="tag-mini">#zen</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -3114,7 +3126,8 @@
           <h4 data-i18n="fColP2p">P2P &amp; Web3</h4>
           <ul class="footer-list">
             <li><a href="https://tunecamp.org/" target="_blank" rel="noopener">Tunecamp</a></li>
-            <li><a href="https://nullroute.scobrudot.dev/" target="_blank" rel="noopener">Nullroute</a></li>
+            <li><a href="https://github.com/scobru/radica" target="_blank" rel="noopener">Radica</a></li>
+            <li><a href="https://github.com/scobru/viso" target="_blank" rel="noopener">Viso</a></li>
             <li><a href="https://orto.scobrudot.dev/?demo" target="_blank" rel="noopener">Orto</a></li>
             <li><a href="https://github.com/scobru/orto" target="_blank" rel="noopener">Orto Skill</a></li>
             <li><a href="https://github.com/scobru/aula" target="_blank" rel="noopener">Aula</a></li>
@@ -3136,7 +3149,6 @@
             <li><a href="https://delia.scobrudot.dev" target="_blank" rel="noopener">Delia</a></li>
             <li><a href="https://eurydice.scobrudot.dev" target="_blank" rel="noopener">Eurydice</a></li>
             <li><a href="https://eph.scobrudot.dev" target="_blank" rel="noopener">EPH</a></li>
-            <li><a href="https://onepick.scobrudot.dev/" target="_blank" rel="noopener">Onepick</a></li>
           </ul>
         </div>
 
@@ -3154,7 +3166,7 @@
       </div>
 
       <div class="footer-bottom-bar">
-        <span data-i18n="sysStatus">// 51 items indexed · system: online</span>
+        <span data-i18n="sysStatus">// 54 items indexed · system: online</span>
         <span>&copy; <span id="current-year"></span> Francesco Bruno &middot; Desert Ant Aesthetic</span>
       </div>
     </div>
@@ -3210,9 +3222,10 @@
           heroStatus: 'P2P Systems · Audio Tech · Open Source',
           heroTitle: 'Francesco Bruno.<br /><em>P2P Systems &amp; Audio Synthesis.</em>',
           heroSub: 'Decentralized architectures, peer-to-peer cryptography, federated protocols, and generative audio synthesis.',
-          btnExplore: 'Explore Projects (53) ↓',
+          btnExplore: 'Explore Projects (54) ↓',
           fanTitle: 'Featured Projects',
           claimTunecamp: 'Decentralized federated music streaming without intermediaries.',
+          claimViso: 'One identity for every Freenet app: personas on your node, sign in without sharing a key.',
           claimLinda: 'Serverless P2P encrypted messenger on Holepunch stack.',
           claimFreehole: 'Instant sovereign peer-to-peer and Freenet file transfer with end-to-end encryption.',
           claimWormhole: 'Instant sovereign peer-to-peer and Freenet file transfer with end-to-end encryption.',
@@ -3220,20 +3233,19 @@
           claimRadica: 'Serverless P2P social network on Freenet with on-device AI moderation.',
           claimEph: 'One-button ephemeral synth: every press draws a whole patch from one seed, 4B of them.',
           filterLabel: '// filter:',
-          filterAll: '[ all (53) ]',
+          filterAll: '[ all (54) ]',
           filterFederated: '[ federated (1) ]',
-          filterDecentralized: '[ decentralized (1) ]',
           filterSelfHosted: '[ self-hosted (2) ]',
-          filterFreenet: '[ freenet (10) ]',
-          filterP2P: '[ p2p apps (6) ]',
+          filterFreenet: '[ freenet (11) ]',
+          filterP2P: '[ p2p apps (3) ]',
           filterWeb: '[ web & infra (5) ]',
           filterAI: '[ ai & agents (3) ]',
-          filterAudioInstruments: '[ audio-instruments (5) ]',
+          filterAudioInstruments: '[ audio-instruments (4) ]',
           filterArtMusic: '[ art & music (4) ]',
           filterContracts: '[ connect (10) ]',
+          filterArchive: '[ archive (5) ]',
           filterAudioProcessing: '[ audio-processing (6) ]',
           secFederated: '[ 01a // Federated ]',
-          secDecentralized: '[ 01b // Decentralized ]',
           secSelfHosted: '[ 01d // Self-hosted ]',
           secFreenet: '[ 01e // Freenet ]',
           secP2P: '[ 01c // P2P ]',
@@ -3242,6 +3254,8 @@
           secAudio: '[ 03 // Audio Instruments ]',
           secMusic: '[ 04 // Music & Art ]',
           secConnect: '[ 05 // Connect ]',
+          secArchive: '[ 06 // Archive ]',
+          secArchiveNote: 'Unmaintained / legacy experiments kept read-only for historical reference (superseded by Freenet & post-quantum work).',
           secAudioProc: '[ 03b // Audio Processing ]',
           descTunecamp: 'Decentralized music streaming',
           descNullroute: 'EVM stealth payment hub',
@@ -3298,7 +3312,7 @@
           fColP2p: 'P2P & Web3',
           fColAudio: 'Audio & Tools',
           fColConnect: 'Network',
-          sysStatus: '// 53 items indexed · system: online',
+          sysStatus: '// 54 items indexed · 5 archived · system: online',
           langToggle: '[ it ]',
           langAria: "Passa all'italiano",
           themeDark: '[ dark ]',
@@ -3311,9 +3325,10 @@
           heroStatus: 'Sistemi P2P · Audio Tech · Open Source',
           heroTitle: 'Francesco Bruno.<br /><em>Sistemi P2P &amp; Sintesi Sonora.</em>',
           heroSub: 'Architetture decentralizzate, crittografia peer-to-peer, protocolli federati e sintesi audio generativa.',
-          btnExplore: 'Esplora Progetti (53) ↓',
+          btnExplore: 'Esplora Progetti (54) ↓',
           fanTitle: 'Progetti in Evidenza',
           claimTunecamp: 'Streaming musicale decentralizzato e federato senza intermediari.',
+          claimViso: 'Un\'identità per ogni app Freenet: personas sul tuo nodo, accesso senza condividere chiavi.',
           claimLinda: 'Messaggistica cifrata P2P serverless su stack Holepunch.',
           claimFreehole: 'Trasferimento file sovereign P2P e Freenet istantaneo con crittografia end-to-end.',
           claimWormhole: 'Trasferimento file sovereign P2P e Freenet istantaneo con crittografia end-to-end.',
@@ -3321,20 +3336,19 @@
           claimRadica: 'Social network P2P serverless su Freenet con moderazione AI on-device.',
           claimEph: 'Synth effimero a un bottone: ogni pressione estrae una patch intera da un seed, 4 miliardi in tutto.',
           filterLabel: '// filtra:',
-          filterAll: '[ tutti (53) ]',
+          filterAll: '[ tutti (54) ]',
           filterFederated: '[ federate (1) ]',
-          filterDecentralized: '[ decentralizzate (1) ]',
           filterSelfHosted: '[ self-hosted (2) ]',
-          filterFreenet: '[ freenet (10) ]',
-          filterP2P: '[ app p2p (6) ]',
+          filterFreenet: '[ freenet (11) ]',
+          filterP2P: '[ app p2p (3) ]',
           filterWeb: '[ web & infra (5) ]',
           filterAI: '[ ai & agenti (3) ]',
-          filterAudioInstruments: '[ audio-instruments (5) ]',
+          filterAudioInstruments: '[ audio-instruments (4) ]',
           filterArtMusic: '[ musica & arte (4) ]',
           filterContracts: '[ contatti (10) ]',
+          filterArchive: '[ archivio (5) ]',
           filterAudioProcessing: '[ audio-processing (6) ]',
           secFederated: '[ 01a // Federate ]',
-          secDecentralized: '[ 01b // Decentralizzate ]',
           secSelfHosted: '[ 01d // Self-hosted ]',
           secFreenet: '[ 01e // Freenet ]',
           secP2P: '[ 01c // P2P ]',
@@ -3343,6 +3357,8 @@
           secAudio: '[ 03 // Audio Instruments ]',
           secMusic: '[ 04 // Musica & Arte ]',
           secConnect: '[ 05 // Contatti ]',
+          secArchive: '[ 06 // Archivio ]',
+          secArchiveNote: 'Esperimenti legacy non più mantenuti, conservati in sola lettura come riferimento storico (superati dai progetti Freenet e post-quantistici).',
           secAudioProc: '[ 03b // Audio Processing ]',
           descTunecamp: 'Streaming musicale decentralizzato',
           descNullroute: 'Hub di pagamenti stealth per EVM',
@@ -3399,7 +3415,7 @@
           fColP2p: 'P2P & Web3',
           fColAudio: 'Audio & Strumenti',
           fColConnect: 'Contatti',
-          sysStatus: '// 53 elementi indicizzati · sistema: online',
+          sysStatus: '// 54 elementi indicizzati · 5 archiviati · sistema: online',
           langToggle: '[ en ]',
           langAria: 'Switch to English',
           themeDark: '[ scuro ]',
