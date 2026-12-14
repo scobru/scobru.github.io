@@ -1543,14 +1543,15 @@
 
             <!-- 3. Spore -->
             <div>
-              <a href="https://github.com/scobru/spore" target="_blank" rel="noopener" class="fan-card fan-card--spore">
+              <a href="https://sporefm.scobrudot.dev/spore/" target="_blank" rel="noopener" class="fan-card fan-card--spore">
                 <div class="fc-top">
                   <span class="fc-tag">MUSIC DIGGING</span>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('spore', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
                   <div class="fc-name">Spore</div>
-                  <p class="fc-claim" data-i18n="claimSpore">Music digging P2P sovrano su Freenet, con radio stream e storage freenet-blob.</p>
+                  <p class="fc-claim" data-i18n="claimSpore">Music digging P2P su Freenet: condividi le tue cartelle, cerca nelle librerie altrui, trasmetti una radio live.</p>
                 </div>
                 <div class="fc-art">
                   <!-- Vinyl / digging glyph -->
@@ -1621,11 +1622,11 @@
         <div class="catalog-toolbar">
           <div class="catalog-filter-group" id="filter-group">
             <span class="catalog-filter-label" data-i18n="filterLabel">// filter:</span>
-            <button class="filter-pill is-active" data-filter="all" type="button" data-i18n="filterAll">[ all (55)
+            <button class="filter-pill is-active" data-filter="all" type="button" data-i18n="filterAll">[ all (56)
               ]</button>
             <button class="filter-pill" data-filter="federated" type="button" data-i18n="filterFederated">[ federated
               (1) ]</button>
-            <button class="filter-pill" data-filter="self-hosted" type="button" data-i18n="filterSelfHosted">[ self-hosted (2) ]</button>
+            <button class="filter-pill" data-filter="self-hosted" type="button" data-i18n="filterSelfHosted">[ self-hosted (3) ]</button>
             <button class="filter-pill" data-filter="p2p" type="button" data-i18n="filterP2P">[ p2p apps (3) ]</button>
             <button class="filter-pill" data-filter="freenet" type="button" data-i18n="filterFreenet">[ freenet (12) ]</button>
             <button class="filter-pill" data-filter="web" type="button" data-i18n="filterWeb">[ web &amp; infra (5)
@@ -1644,7 +1645,7 @@
             <button class="filter-pill" data-filter="archive" type="button" data-i18n="filterArchive">[ archive (5)
               ]</button>
           </div>
-          <span class="catalog-count-badge" id="visible-count">// 55/55 visualizzati</span>
+          <span class="catalog-count-badge" id="visible-count">// 56/56 visualizzati</span>
         </div>
 
         <!-- Category 01a: Federated -->
@@ -1797,7 +1798,7 @@
         <div class="cat-section" data-cat="self-hosted">
           <div class="cat-section-header">
             <span class="cat-section-title" data-i18n="secSelfHosted">[ 01d // Self-hosted ]</span>
-            <span class="catalog-count-badge">2 items</span>
+            <span class="catalog-count-badge">3 items</span>
           </div>
           <div class="card-grid">
             <a href="https://orto.scobrudot.dev/?demo" target="_blank" rel="noopener" class="intel-card intel-card--sage" id="card-orto">
@@ -1867,6 +1868,37 @@
                   <span class="tag-mini">#sqlite</span>
                   <span class="tag-mini">#classroom</span>
                   <span class="tag-mini">#no-deps</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://sporefm.scobrudot.dev" target="_blank" rel="noopener" class="intel-card intel-card--warm">
+              <div class="card-top-row">
+                <span class="card-title">SporeFM</span>
+                <div class="card-actions">
+                  <span class="card-src-btn"
+                    onclick="event.stopPropagation(); window.open('https://github.com/scobru/sporefm', '_blank');">&lt;/&gt;</span>
+                </div>
+              </div>
+              <p class="card-desc" data-i18n="descSporeFM">Creative Commons web radio: genre channels from Internet Archive, Jamendo, ccMixter and TuneCamp, plus live stations from Spore</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('sporefm', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/sporefm.png" alt="SporeFM screenshot" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-bottom-row">
+                <span class="card-kind-badge">RADIO / SELF-HOSTED</span>
+                <div class="card-tag-pills">
+                  <span class="tag-mini">#creative-commons</span>
+                  <span class="tag-mini">#radio</span>
+                  <span class="tag-mini">#self-hosted</span>
+                  <span class="tag-mini">#spore</span>
                 </div>
               </div>
             </a>
@@ -2209,7 +2241,7 @@
                 </div>
               </div>
             </a>
-            <a href="https://github.com/scobru/spore" target="_blank" rel="noopener" class="intel-card intel-card--teal">
+            <a href="https://sporefm.scobrudot.dev/spore/" target="_blank" rel="noopener" class="intel-card intel-card--teal">
               <div class="card-top-row">
                 <span class="card-title">Spore</span>
                 <div class="card-actions">
@@ -2217,7 +2249,18 @@
                     onclick="event.stopPropagation(); window.open('https://github.com/scobru/spore', '_blank');">&lt;/&gt;</span>
                 </div>
               </div>
-              <p class="card-desc" data-i18n="descSpore">Sovereign P2P music &amp; file digging desktop app for Freenet with radio stream and freenet-blob storage</p>
+              <p class="card-desc" data-i18n="descSpore">Desktop app to share music folders, search other libraries and run a live radio, peer to peer over Freenet. Needs a Freenet node</p>
+              <div class="card-thumb-preview" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('spore', 0);" title="Visualizza anteprima">
+                <div class="thumb-media-frame">
+                  <img src="screenshots/thumbs/spore.png" alt="Spore landing page" class="thumb-img" loading="lazy" />
+                  <div class="thumb-overlay">
+                    <span class="thumb-zoom-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span>zoom</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
               <div class="card-bottom-row">
                 <span class="card-kind-badge">DESKTOP / P2P &amp; FREENET</span>
                 <div class="card-tag-pills">
@@ -3155,7 +3198,8 @@
             <li><a href="https://github.com/scobru/aula" target="_blank" rel="noopener">Aula</a></li>
             <li><a href="https://freehole.scobrudot.dev/" target="_blank" rel="noopener">Freehole</a></li>
             <li><a href="https://github.com/scobru/freetree" target="_blank" rel="noopener">Freetree</a></li>
-            <li><a href="https://github.com/scobru/spore" target="_blank" rel="noopener">Spore</a></li>
+            <li><a href="https://sporefm.scobrudot.dev/spore/" target="_blank" rel="noopener">Spore</a></li>
+            <li><a href="https://sporefm.scobrudot.dev" target="_blank" rel="noopener">SporeFM</a></li>
           </ul>
         </div>
 
@@ -3250,16 +3294,16 @@
           claimViso: 'One identity for every Freenet app: personas on your node, sign in without sharing a key.',
           claimLinda: 'Serverless P2P encrypted messenger on Holepunch stack.',
           claimFreehole: 'Instant sovereign peer-to-peer and Freenet file transfer with end-to-end encryption.',
-          claimSpore: 'Sovereign P2P music digging on Freenet, with radio streams and freenet-blob storage.',
+          claimSpore: 'P2P music digging on Freenet: share your folders, search other libraries, broadcast a live radio.',
           claimSidecamp: 'TuneCamp\'s P2P companion: Soulseek, torrents and yt-dlp downloads.',
           claimWormhole: 'Instant sovereign peer-to-peer and Freenet file transfer with end-to-end encryption.',
           claimOrto: 'Self-hosted workspace with E2EE notes, calendar, bookmarks and blog.',
           claimRadica: 'Serverless P2P social network on Freenet with on-device AI moderation.',
           claimEph: 'One-button ephemeral synth: every press draws a whole patch from one seed, 4B of them.',
           filterLabel: '// filter:',
-          filterAll: '[ all (55) ]',
+          filterAll: '[ all (56) ]',
           filterFederated: '[ federated (1) ]',
-          filterSelfHosted: '[ self-hosted (2) ]',
+          filterSelfHosted: '[ self-hosted (3) ]',
           filterFreenet: '[ freenet (12) ]',
           filterP2P: '[ p2p apps (3) ]',
           filterWeb: '[ web & infra (5) ]',
@@ -3296,7 +3340,8 @@
           descFreePolls: 'Polls and forms on Freenet: signed answers, invite links, availability slots',
           descFreeSwap: 'Uniswap V3 swap UI served from Freenet, on Ethereum and Base',
           descFreetree: 'Decentralized Linktree for Freenet & Delta: turn Delta link pages into responsive profile hubs',
-          descSpore: 'Sovereign P2P music & file digging desktop app for Freenet with radio stream and freenet-blob storage',
+          descSpore: 'Desktop app to share music folders, search other libraries and run a live radio, peer to peer over Freenet. Needs a Freenet node',
+          descSporeFM: 'Creative Commons web radio: genre channels from Internet Archive, Jamendo, ccMixter and TuneCamp, plus live stations from Spore',
           descFreenetBlob: 'Fault-tolerant decentralized blob storage with Reed-Solomon FEC for Freenet',
           descZenosSkill: 'Self-hosted Orto server, CLI & agent skill: one Node process, one SQLite file',
           descZenos: 'Self-hosted workspace & agentic OS: one Node server, one SQLite file',
@@ -3356,16 +3401,16 @@
           claimViso: 'Un\'identità per ogni app Freenet: personas sul tuo nodo, accesso senza condividere chiavi.',
           claimLinda: 'Messaggistica cifrata P2P serverless su stack Holepunch.',
           claimFreehole: 'Trasferimento file sovereign P2P e Freenet istantaneo con crittografia end-to-end.',
-          claimSpore: 'Music digging P2P sovrano su Freenet, con radio stream e storage freenet-blob.',
+          claimSpore: 'Music digging P2P su Freenet: condividi le tue cartelle, cerca nelle librerie altrui, trasmetti una radio live.',
           claimSidecamp: 'Companion P2P di TuneCamp: Soulseek, torrent e yt-dlp.',
           claimWormhole: 'Trasferimento file sovereign P2P e Freenet istantaneo con crittografia end-to-end.',
           claimOrto: 'Workspace self-hosted con note E2EE, calendario, segnalibri e blog.',
           claimRadica: 'Social network P2P serverless su Freenet con moderazione AI on-device.',
           claimEph: 'Synth effimero a un bottone: ogni pressione estrae una patch intera da un seed, 4 miliardi in tutto.',
           filterLabel: '// filtra:',
-          filterAll: '[ tutti (55) ]',
+          filterAll: '[ tutti (56) ]',
           filterFederated: '[ federate (1) ]',
-          filterSelfHosted: '[ self-hosted (2) ]',
+          filterSelfHosted: '[ self-hosted (3) ]',
           filterFreenet: '[ freenet (12) ]',
           filterP2P: '[ app p2p (3) ]',
           filterWeb: '[ web & infra (5) ]',
@@ -3402,7 +3447,8 @@
           descFreePolls: 'Sondaggi e moduli su Freenet: risposte firmate, link di invito, disponibilità',
           descFreeSwap: 'Interfaccia swap Uniswap V3 servita da Freenet, su Ethereum e Base',
           descFreetree: 'Linktree decentralizzato per Freenet e Delta: trasforma le pagine link di Delta in profili reattivi e categorizzati',
-          descSpore: 'Desktop app P2P per music & file digging su Freenet con radio stream e storage freenet-blob',
+          descSpore: 'App desktop per condividere cartelle musicali, cercare nelle librerie altrui e trasmettere una radio live, P2P su Freenet. Serve un nodo Freenet',
+          descSporeFM: 'Web radio Creative Commons: canali per genere da Internet Archive, Jamendo, ccMixter e TuneCamp, più le stazioni live di Spore',
           descFreenetBlob: 'Storage blob decentralizzato e fault-tolerant con Reed-Solomon FEC per Freenet',
           descZenosSkill: 'Server Orto self-hosted, CLI e skill per agenti: un processo Node, un file SQLite',
           descZenos: 'Workspace self-hosted ed OS agentico: un server Node, un file SQLite',
@@ -3727,6 +3773,30 @@
               thumb: 'screenshots/thumbs/orto-calendar.png',
               caption_en: 'Orto — Calendar, event planner and timeline view',
               caption_it: 'Orto — Vista calendario, pianificazione eventi e timeline'
+            }
+          ]
+        },
+        spore: {
+          title: 'Spore',
+          url: 'https://sporefm.scobrudot.dev/spore/',
+          items: [
+            {
+              src: 'screenshots/spore.png',
+              thumb: 'screenshots/thumbs/spore.png',
+              caption_en: 'Spore — Landing page: what you need (a Freenet node and the app) and how to start',
+              caption_it: 'Spore — Landing: cosa serve (un nodo Freenet e l\'app) e come iniziare'
+            }
+          ]
+        },
+        sporefm: {
+          title: 'SporeFM',
+          url: 'https://sporefm.scobrudot.dev',
+          items: [
+            {
+              src: 'screenshots/sporefm.png',
+              thumb: 'screenshots/thumbs/sporefm.png',
+              caption_en: 'SporeFM — Creative Commons genre channels, the same song at the same second for every listener',
+              caption_it: 'SporeFM — Canali Creative Commons per genere, stessa canzone nello stesso secondo per tutti'
             }
           ]
         },
