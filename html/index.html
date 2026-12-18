@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francesco Bruno — scobru</title>
+<meta name="description" content="Decentralized architectures, peer-to-peer cryptography, federated protocols, and generative audio synthesis.">
+<link rel="alternate" hreflang="it" href="it.html">
+</head>
+<body>
+<p><a href="it.html" hreflang="it">Italiano</a> · <a href="/">Full version (with JavaScript)</a></p>
+<h1 id="top">Francesco Bruno</h1>
+<p><b>P2P Systems &amp; Audio Synthesis.</b></p>
+<p>Decentralized architectures, peer-to-peer cryptography, federated protocols, and generative audio synthesis.</p>
+<p><i>Plain HTML version of this site: no JavaScript, no CSS, no trackers. Just links.</i></p>
+<h2>Contents</h2>
+<ul>
+<li><a href="#federated">Federated</a> (1)</li>
+<li><a href="#p2p">P2P</a> (3)</li>
+<li><a href="#self-hosted">Self-hosted</a> (3)</li>
+<li><a href="#freenet">Freenet</a> (13)</li>
+<li><a href="#web">Protocols, Web3 &amp; Infra</a> (4)</li>
+<li><a href="#ai">AI &amp; Agents</a> (3)</li>
+<li><a href="#audio-instruments">Audio Instruments</a> (4)</li>
+<li><a href="#audio-processing">Audio Processing</a> (6)</li>
+<li><a href="#art-and-music">Music &amp; Art</a> (4)</li>
+<li><a href="#contracts">Connect</a> (10)</li>
+<li><a href="#archive">Archive</a> (5)</li>
+</ul>
+<hr>
+<h2 id="federated">Federated</h2>
+<ul>
+<li><a href="https://tunecamp.org/"><b>Tunecamp</b></a> — Decentralized music streaming <small>[FEDERATED]</small> (<a href="https://github.com/scobru/tunecamp">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="p2p">P2P</h2>
+<ul>
+<li><a href="https://freehole.scobrudot.dev/"><b>Freehole</b></a> — Sovereign E2EE P2P and Freenet file transfer with Reed-Solomon FEC <small>[FILE TRANSFER / WEB &amp; FREENET]</small> (<a href="https://github.com/scobru/freehole">code</a> · <a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/6d7GS576m4QBnsHh6fjdYYJfBZbCkR1W7Cu2xaqa78sp/">try it</a>)</li>
+<li><a href="https://www.tunecamp.org/sidecamp.html"><b>Sidecamp</b></a> — TuneCamp P2P companion (Soulseek, Torrents, yt-dlp) <small>[COMPANION]</small> (<a href="https://github.com/scobru/sidecamp">code</a>)</li>
+<li><a href="https://iris.scobrudot.dev"><b>Iris</b></a> — Air-gapped optical file transfer via animated QR codes <small>[OPTICAL TRANSFER]</small> (<a href="https://github.com/scobru/iris">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="self-hosted">Self-hosted</h2>
+<ul>
+<li><a href="https://orto.scobrudot.dev/?demo"><b>Orto</b></a> — Self-hosted workspace and Freenet dApp with E2EE notes, calendar, bookmarks &amp; blog. Opens a live demo <small>[WORKSPACE / SELF-HOSTED &amp; FREENET]</small> (<a href="https://github.com/scobru/orto">code</a> · <a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/9eBjDkH6ZXA6ehUyWBBjT6Xg4tQE4ALZjSsgXERds4yZ/">try it</a>)</li>
+<li><a href="https://aula.scobrudot.dev/"><b>Aula</b></a> — Lightweight Google Classroom alternative with SQLite and zero deps, available both self-hosted and as a Freenet dApp. Opens a live demo <small>[EDTECH / SELF-HOSTED &amp; FREENET]</small> (<a href="https://github.com/scobru/aula">code</a> · <a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/GbG8dmva2QsVJMqCnv9iTXwwdbVjKMfZcTRCF94oTUes/">try it</a>)</li>
+<li><a href="https://sporefm.scobrudot.dev"><b>SporeFM</b></a> — Creative Commons web radio: genre channels from Internet Archive, Jamendo, ccMixter and TuneCamp, plus live stations from Spore <small>[RADIO / SELF-HOSTED]</small> (<a href="https://github.com/scobru/sporefm">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="freenet">Freenet</h2>
+<p>Freenet is a new decentralized peer-to-peer network (not the old Freenet, now Hyphanet): apps run on your own node, with no servers. <a href="https://freenet.org" target="_blank" rel="noopener">freenet.org →</a></p>
+<ul>
+<li><a href="https://github.com/scobru/viso"><b>Viso</b></a> — One identity for every Freenet app: personas on your node, sign in without sharing a key <small>[IDENTITY]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/GzHy3jnEtj26EoGqMsBpoawcY378hK9kp91rTcNYiAac/">try it</a>)</li>
+<li><a href="https://github.com/scobru/radica"><b>Radica</b></a> — 100% decentralized, serverless P2P social network on Freenet with on-device AI moderation and cryptographic personas <small>[SOCIAL]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/Ex88TLL48HQPA6CuYQuhc2zKFjcEdUeHbreNBrfVL2Sw/">try it</a>)</li>
+<li><a href="https://github.com/scobru/liliput"><b>Liliput</b></a> — Pixel-screen Android launcher for a calmer phone: built-in mini apps, Focus codes, and Radica, encrypted messages and Orto over a Freenet node on the phone <small>[ANDROID LAUNCHER]</small> (<a href="https://github.com/scobru/liliput/releases/latest">APK</a>)</li>
+<li><a href="https://github.com/scobru/folio"><b>Folio</b></a> — Minimal Telegraph-style article writer for Freenet &amp; Radica: Markdown in, a radica-article token out — no account, no persona <small>[WRITING]</small></li>
+<li><a href="https://github.com/scobru/mecenate"><b>Mecenate</b></a> — Sell data to strangers without trusting them: a griefing escrow on Base, encrypted files on Freenet <small>[ESCROW]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/Y5omXUzKFd3crTrq29XvRZpiQyo4faR7mNpYwzkQaJQ/">try it</a>)</li>
+<li><a href="https://github.com/scobru/distant-worlds"><b>Distant Worlds</b></a> — Endless generated planets to explore, with their own creatures and music, shared in a multiplayer galaxy on Freenet <small>[GAME]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/HT5bH4jbGcJQ67zjmKFcRXiMF366FEVtvosn2498Q4BQ/">try it</a>)</li>
+<li><a href="https://github.com/scobru/freetunes"><b>FreeTunes</b></a> — Bandcamp-like music publishing and streaming on Freenet, no server <small>[MUSIC]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/HiAQ4ucHkDKw6ShMa9ipX73h9XxdyGD5cN2DSW78Mqev/">try it</a>)</li>
+<li><a href="https://github.com/scobru/freenames"><b>FreeNames</b></a> — Human-readable names for Freenet sites: zones, petnames and a public registry <small>[NAMES]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/CDC7PTxNxfaNnJ3RJs8UrNHTScpT2NTujhvUiwirVejE/">try it</a>)</li>
+<li><a href="https://github.com/scobru/freepolls"><b>FreePolls</b></a> — Polls and forms on Freenet: signed answers, invite links, availability slots <small>[POLLS]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/9x8dZTsykTPC8n8LxDgwdvAocnqGaw8VVWutdjFggE2a/">try it</a>)</li>
+<li><a href="https://github.com/scobru/freeswap"><b>FreeSwap</b></a> — Uniswap V3 swap UI served from Freenet, on Ethereum and Base <small>[SWAP]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/DmkoT2bcfsB5PoftnQzdCK2kehThmMVxcMfJGYLRmWye/">try it</a>)</li>
+<li><a href="https://github.com/scobru/FH"><b>FH</b></a> — Decentralized home page and contract tile launcher for Freenet sites and apps <small>[LAUNCHPAD / FREENET]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/GyMDcXWozt4JNAz7mwPSpt9hjNyvijQRe4JhXzPAXPWm/">try it</a>)</li>
+<li><a href="https://github.com/scobru/freetree"><b>Freetree</b></a> — Decentralized Linktree for Freenet &amp; Delta: turn Delta link pages into responsive profile hubs <small>[LINKTREE / FREENET]</small> (<a href="https://freenet-gateway.scobrudot.dev/v1/contract/web/4SC5QCzLzKWH9BSFFybivTynfBRkPw3PtXwegjXbPm8x/">try it</a>)</li>
+<li><a href="https://sporefm.scobrudot.dev/spore/"><b>Spore</b></a> — Desktop app to share music folders, search other libraries and run a live radio, peer to peer over Freenet. Needs a Freenet node <small>[DESKTOP / P2P &amp; FREENET]</small> (<a href="https://github.com/scobru/spore">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="web">Protocols, Web3 &amp; Infra</h2>
+<ul>
+<li><a href="https://delay.scobrudot.dev"><b>Delay</b></a> — Decentralized Relay <small>[RELAY INFRA]</small> (<a href="https://github.com/scobru/delay">code</a>)</li>
+<li><a href="https://github.com/scobru/cli-tools"><b>CLI Tools</b></a> — Collection of CLI Tools <small>[DEV TOOLS]</small></li>
+<li><a href="https://gazza.scobrudot.dev/"><b>Gazza</b></a> — Hides any file inside a video: whoever hosts the video hosts your bytes, returned byte for byte <small>[STEGANOGRAPHY]</small> (<a href="https://github.com/scobru/gazza">code</a>)</li>
+<li><a href="https://github.com/scobru/freenet-blob"><b>freenet-blob</b></a> — Fault-tolerant decentralized blob storage with Reed-Solomon FEC for Freenet <small>[STORAGE / INFRA]</small></li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="ai">AI &amp; Agents</h2>
+<ul>
+<li><a href="https://github.com/scobru/orto"><b>Orto Skill</b></a> — Self-hosted Orto server, CLI &amp; agent skill: one Node process, one SQLite file <small>[AGENT SKILL]</small></li>
+<li><a href="https://neo.scobrudot.dev"><b>Neo</b></a> — Private AI assistant running entirely in your browser via WebGPU, no server <small>[LOCAL AI]</small> (<a href="https://github.com/scobru/neo">code</a>)</li>
+<li><a href="https://intelligent-trading.scobrudot.dev/"><b>Intelligent Trading</b></a> — Autonomous LLM trading agents on Base, with a coordinator for allocation and risk <small>[DEFI]</small> (<a href="https://github.com/scobru/intelligent-trading">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="audio-instruments">Audio Instruments</h2>
+<ul>
+<li><a href="https://eurydice.scobrudot.dev"><b>Eurydice</b></a> — Ambient soundscape studio with generative synthesis and visual identity. <small>[SOUNDSCAPE]</small> (<a href="https://github.com/scobru/eurydice">code</a>)</li>
+<li><a href="https://delia.scobrudot.dev"><b>Delia</b></a> — Browser tape instrument with varispeed &amp; tape wear simulation <small>[DSP / TAPE]</small> (<a href="https://github.com/scobru/delia">code</a>)</li>
+<li><a href="https://cabasa.scobrudot.dev/"><b>Cabasa</b></a> — Generative soundtrack engine: 7 live data sources (ISS, quakes, chaos) drive real-time ambient synthesis <small>[LIVE SYNTHESIS]</small> (<a href="https://github.com/scobru/cabasa">code</a>)</li>
+<li><a href="https://eph.scobrudot.dev"><b>EPH</b></a> — One-button ephemeral synth: every press draws a whole patch from one seed, 4 billion of them <small>[SYNTH GENERATOR]</small> (<a href="https://github.com/scobru/eph">code</a>)</li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="audio-processing">Audio Processing</h2>
+<p>Studio-grade VST3 plugins (Himalaya, Sculpt, Pressor2000, Duster) plus on-device tools for voice and video.</p>
+<ul>
+<li><a href="https://soap-blond.vercel.app"><b>Soap</b></a> — On-device voice cleanup: denoise, dereverb &amp; loudness normalization via WebAssembly — audio never leaves your device <small>[VOICE DSP]</small> (<a href="https://github.com/scobru/soap">code</a>)</li>
+<li><a href="https://onda.scobrudot.dev"><b>Onda</b></a> — Subtitles, transcripts and jump cuts for video and audio. On-device, no cloud. <small>[VIDEO DSP]</small> (<a href="https://github.com/scobru/onda">code</a>)</li>
+<li><a href="https://github.com/scobru/himalaya"><b>Himalaya</b></a> — Zero-latency multiband brickwall limiter for broadcast and mastering with auto-release &amp; oscilloscope (JUCE 8 + React 19) <small>[BRICKWALL LIMITER]</small></li>
+<li><a href="https://github.com/scobru/sculpt"><b>Sculpt</b></a> — Zero-latency 11-band precision parametric equalizer with spectrum analyzer, Butterworth Q filters &amp; interactive node editor (JUCE 8 + React 19) <small>[PARAMETRIC EQ]</small></li>
+<li><a href="https://github.com/scobru/pressor2000"><b>Pressor2000</b></a> — Zero-latency studio compressor with 4 analog modes (VCA/Opto/FET/Vari-Mu), transfer curve &amp; waveform visualization (JUCE 8 + React 19) <small>[ANALOG COMP]</small></li>
+<li><a href="https://github.com/scobru/duster"><b>Duster</b></a> — Professional spectral noise reduction: noise learning, Wiener Decision-Directed suppression, transient boost &amp; real-time FFT <small>[SPECTRAL DSP]</small></li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="art-and-music">Music &amp; Art</h2>
+<p>My record label and my music projects under different names.</p>
+<ul>
+<li><a href="https://sudorecords.scobrudot.dev"><b>Sudo Records</b></a> — Record Label hosted on Tunecamp <small>[LABEL]</small></li>
+<li><a href="https://homologomusic.bandcamp.com"><b>Homologo</b></a> — Songwriter, Pop, Electronic <small>[BANDCAMP]</small></li>
+<li><a href="https://fademusik.bandcamp.com"><b>Fade</b></a> — Electronic / Synth music <small>[SYNTH]</small></li>
+<li><a href="https://zimablue.bandcamp.com"><b>Zima Blue</b></a> — Ambient, Experimental soundscapes <small>[SOUNDSCAPES]</small></li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="contracts">Connect</h2>
+<ul>
+<li><a href="https://github.com/scobru"><b>GitHub</b></a> — @scobru <small>[CODE]</small></li>
+<li><a href="https://buymeacoffee.com/scobru"><b>Buy Me a Coffee</b></a> — Support my work <small>[SUPPORT]</small></li>
+<li><a href="https://twitter.com/scobru1988"><b>Twitter / X</b></a> — @scobru1988 <small>[SOCIAL]</small></li>
+<li><a href="https://livellosegreto.it/@scobru"><b>Mastodon</b></a> — @scobru@livellosegreto.it <small>[FEDIVERSE]</small></li>
+<li><a href="https://t.me/scobru"><b>Telegram</b></a> — @scobru <small>[CHAT]</small></li>
+<li><a href="https://instagram.com/francescobruno"><b>Instagram</b></a> — @francescobruno <small>[MEDIA]</small></li>
+<li><a href="https://youtube.com/scobru88"><b>YouTube</b></a> — @scobru88 <small>[VIDEO]</small></li>
+<li><a href="https://audius.co/francescobruno"><b>Audius</b></a> — francescobruno <small>[MUSIC]</small></li>
+<li><a href="https://open.spotify.com/playlist/7n27JWYA8ZstzRVkQa6Jo7"><b>Spotify</b></a> — Selected Playlist <small>[AUDIO]</small></li>
+<li><a href="mailto:scobru1988@gmail.com"><b>Email</b></a> — scobru1988@gmail.com <small>[DIRECT]</small></li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<h2 id="archive">Archive</h2>
+<p>Unmaintained / legacy experiments kept read-only for historical reference (superseded by the Freenet projects).</p>
+<ul>
+<li><a href="https://github.com/scobru/null-route"><b>Nullroute</b></a> — EVM stealth payment hub <small>[ARCHIVED · WEB3]</small></li>
+<li><a href="https://github.com/scobru/linda"><b>Linda</b></a> — Serverless P2P encrypted messenger on Holepunch stack <small>[ARCHIVED · MESSENGER]</small></li>
+<li><a href="https://github.com/scobru/linda-net"><b>Linda Net</b></a> — Publish a website from a folder and open it from a link: no server, no DNS, over Hyperswarm <small>[ARCHIVED · P2P HOSTING]</small></li>
+<li><a href="https://github.com/scobru/whiterabbit"><b>Whiterabbit</b></a> — Ephemeral p2p chat <small>[ARCHIVED · EPHEMERAL CHAT]</small></li>
+<li><a href="https://github.com/scobru/onepick"><b>Onepick</b></a> — Decentralized analog P2P radio &amp; culture frequency on Zen <small>[ARCHIVED · P2P RADIO]</small></li>
+</ul>
+<p><a href="#top">↑ back to top</a></p>
+<hr>
+<p>© 2026 Francesco Bruno · This page works in any browser, even a 1995 one.</p>
+</body>
+</html>
