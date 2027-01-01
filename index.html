@@ -11,11 +11,11 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#fbfaf4" id="theme-color-meta" />
 
-  <!-- Google Fonts: Inclusive Sans (display), JetBrains Mono (technical), Newsreader (personal voice), Covered By Your Grace (portrait lettering) -->
+  <!-- Google Fonts: Inclusive Sans (display), JetBrains Mono (technical), Newsreader (personal voice) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&family=Newsreader:opsz,wght@6..72,400..600&family=Covered+By+Your+Grace&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
     rel="stylesheet" />
 
   <script>
@@ -83,7 +83,6 @@
       /* Typography */
       --font-display: "Inclusive Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-hand: "Covered By Your Grace", "Marker Felt", cursive;
       --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
 
       /* Spacing & Sizes */
@@ -269,7 +268,7 @@
       align-items: center;
     }
 
-    /* Portrait printed like a fanzine cover: square corners, flat ink, hard shadow */
+    /* Portrait like a pasted-up print: square corners, hard shadow */
     .hero-portrait {
       position: relative;
       transform: rotate(2.5deg);
@@ -280,23 +279,8 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1;
-      background: var(--color-terracotta);
       border: 2px solid var(--color-ink);
-      box-shadow: 12px 12px 0 var(--color-teal);
-    }
-
-    .hero-lettering {
-      position: absolute;
-      left: -0.3em;
-      bottom: -0.34em;
-      font-family: var(--font-hand);
-      font-size: clamp(4.5rem, 10vw, 7.5rem);
-      line-height: 1;
-      color: var(--color-cream);
-      -webkit-text-stroke: 10px var(--color-ink);
-      paint-order: stroke fill;
-      transform: rotate(-8deg);
-      pointer-events: none;
+      box-shadow: 12px 12px 0 var(--color-terracotta);
     }
 
     .hero-title {
@@ -1703,8 +1687,7 @@
           </div>
         </div>
         <div class="hero-portrait">
-          <img src="portrait.webp" width="770" height="770" alt="Francesco Bruno: curly hair, beard and round sunglasses" />
-          <span class="hero-lettering" aria-hidden="true">scobru</span>
+          <img src="portrait.webp" width="772" height="772" alt="Francesco Bruno, curly hair and moustache, seen on an old TV screen" />
         </div>
       </div>
     </section>
@@ -1857,7 +1840,8 @@
             <h2 class="people-title" data-i18n="peopleTitle">With other people</h2>
             <ul class="people-list">
               <li><a href="https://sudorecords.scobrudot.dev" target="_blank" rel="noopener"><b>Sudo Records</b><span data-i18n="peopleSudo">My record label. It lives on Tunecamp, not on a big platform.</span></a></li>
-              <li><a href="https://livellosegreto.it/@scobru" target="_blank" rel="me noopener"><b>Livello Segreto</b><span data-i18n="peopleLivello">My corner of the Fediverse. Come and say hi.</span></a></li>
+              <li><a href="https://tunecamp.org/" target="_blank" rel="noopener"><b>Tunecamp</b><span data-i18n="peopleTunecamp">Put your music online from a place of your own.</span></a></li>
+              <li><a href="https://sporefm.scobrudot.dev" target="_blank" rel="noopener"><b>SporeFM</b><span data-i18n="peopleSporeFM">A radio of free music where everyone hears the same song at once.</span></a></li>
               <li><a href="https://github.com/scobru/radica" target="_blank" rel="noopener"><b>Radica</b><span data-i18n="peopleRadica">A social network with no server behind it, on Freenet.</span></a></li>
             </ul>
           </div>
@@ -3474,7 +3458,8 @@
           musicFade: 'Electronic music and synths.',
           musicZima: 'Ambient and experimental soundscapes.',
           peopleSudo: 'My record label. It lives on Tunecamp, not on a big platform.',
-          peopleLivello: 'My corner of the Fediverse. Come and say hi.',
+          peopleTunecamp: 'Put your music online from a place of your own.',
+          peopleSporeFM: 'A radio of free music where everyone hears the same song at once.',
           peopleRadica: 'A social network with no server behind it, on Freenet.',
           contactTitle: 'Write to me.',
           contactText: 'About a project, a record, or just to say hello. And if something I made is useful to you, you can buy me a coffee.',
@@ -3598,7 +3583,8 @@
           musicFade: 'Musica elettronica e synth.',
           musicZima: 'Ambient e paesaggi sonori sperimentali.',
           peopleSudo: 'La mia etichetta. Vive su Tunecamp, non su una grande piattaforma.',
-          peopleLivello: 'Il mio angolo di Fediverso. Passa a salutarmi.',
+          peopleTunecamp: 'Per mettere online la tua musica da casa tua, e farla seguire a chi vuole.',
+          peopleSporeFM: 'Una radio di musica libera: tutti sentono la stessa canzone nello stesso momento.',
           peopleRadica: 'Un social network senza server alle spalle, su Freenet.',
           contactTitle: 'Scrivimi.',
           contactText: 'Per un progetto, per un disco o solo per un saluto. E se qualcosa che ho fatto ti è utile, puoi offrirmi un caffè.',
