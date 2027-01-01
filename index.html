@@ -268,7 +268,7 @@
       align-items: center;
     }
 
-    /* Portrait like a pasted-up print: square corners, hard shadow */
+    /* Portrait: tilted and rounded like the fan cards */
     .hero-portrait {
       position: relative;
       transform: rotate(2.5deg);
@@ -279,8 +279,8 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1;
-      border: 2px solid var(--color-ink);
-      box-shadow: 12px 12px 0 var(--color-terracotta);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-card);
     }
 
     .hero-title {
@@ -356,12 +356,6 @@
       border-color: var(--color-text-primary);
     }
 
-    .btn-accent {
-      background: var(--color-terracotta);
-      border-color: var(--color-terracotta);
-      color: var(--color-ink);
-    }
-
     .text-link {
       font-family: var(--font-display);
       font-weight: 600;
@@ -392,7 +386,7 @@
       font-weight: 700;
       letter-spacing: -0.03em;
       padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--color-text-primary);
+      border-bottom: 1px solid var(--color-border-default);
     }
 
     .people-list {
@@ -402,7 +396,7 @@
     .people-list a {
       display: block;
       padding: 1rem 0;
-      border-bottom: 1px solid var(--color-border-default);
+      border-bottom: 1px solid var(--color-border-subtle);
       color: inherit;
       text-decoration: none;
     }
@@ -430,10 +424,9 @@
     .contact-box {
       margin-top: 3.5rem;
       padding: clamp(1.5rem, 4vw, 2.5rem);
-      background: var(--color-sand);
-      color: var(--color-ink);
-      border: 2px solid var(--color-ink);
-      box-shadow: 10px 10px 0 var(--color-terracotta);
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-2xl);
     }
 
     .contact-box h2 {
@@ -457,16 +450,6 @@
       gap: 12px;
     }
 
-    .contact-main a {
-      border-color: var(--color-ink);
-      color: var(--color-ink);
-    }
-
-    .contact-main .btn-primary {
-      background: var(--color-ink);
-      color: var(--color-cream);
-    }
-
     .contact-more {
       list-style: none;
       gap: 6px 20px;
@@ -487,8 +470,8 @@
     .catalog-summary {
       cursor: pointer;
       padding: 1.25rem 0;
-      border-top: 2px solid var(--color-text-primary);
-      border-bottom: 2px solid var(--color-text-primary);
+      border-top: 1px solid var(--color-border-default);
+      border-bottom: 1px solid var(--color-border-default);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1681,7 +1664,7 @@
             <p data-i18n="heroWhy">I do it because messages, files and songs should belong to the people who write, keep and play them.</p>
           </div>
           <div class="hero-actions">
-            <a href="https://orto.scobrudot.dev/blog/scobru" target="_blank" rel="noopener" class="btn-primary btn-accent" data-i18n="btnBlog">Read my blog</a>
+            <a href="https://orto.scobrudot.dev/blog/scobru" target="_blank" rel="noopener" class="btn-primary" data-i18n="btnBlog">Read my blog</a>
             <a href="https://livellosegreto.it/@scobru" target="_blank" rel="me noopener" class="btn-secondary" data-i18n="btnFollow">Follow me on Mastodon</a>
             <a href="#catalog" class="text-link" data-i18n="btnExplore">All 46 projects</a>
           </div>
