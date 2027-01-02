@@ -11,11 +11,11 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#fbfaf4" id="theme-color-meta" />
 
-  <!-- Google Fonts: Inclusive Sans (Display) & JetBrains Mono (Technical / Code) -->
+  <!-- Google Fonts: Inclusive Sans (display), JetBrains Mono (technical), Newsreader (personal voice) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
     rel="stylesheet" />
 
   <script>
@@ -82,6 +82,7 @@
 
       /* Typography */
       --font-display: "Inclusive Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
       --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
 
       /* Spacing & Sizes */
@@ -260,31 +261,31 @@
       padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2rem, 5vw, 4rem);
     }
 
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--color-text-muted);
-      margin-bottom: 1.25rem;
-      display: flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+      gap: clamp(2.5rem, 6vw, 5.5rem);
       align-items: center;
-      gap: 8px;
     }
 
-    .hero-eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #3c8a52;
-      /* Live indicator dot */
+    /* Portrait: tilted and rounded like the fan cards */
+    .hero-portrait {
+      position: relative;
+      transform: rotate(2.5deg);
+    }
+
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-card);
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6.8vw, 5.5rem);
+      font-size: clamp(2.6rem, 5.6vw, 4.8rem);
       font-weight: 700;
       line-height: 0.95;
       letter-spacing: -0.05em;
@@ -293,19 +294,16 @@
       max-width: 980px;
     }
 
-    .hero-title em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--color-text-secondary);
+    .hero-bio {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+      line-height: 1.5;
+      max-width: 34em;
+      margin-bottom: 2.2rem;
     }
 
-    .hero-sub {
-      font-family: var(--font-mono);
-      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
-      color: var(--color-text-secondary);
-      max-width: 720px;
-      line-height: 1.6;
-      margin-bottom: 2.2rem;
+    .hero-bio p + p {
+      margin-top: 0.8em;
     }
 
     .hero-actions {
@@ -356,6 +354,161 @@
     .btn-secondary:hover {
       background: var(--color-ink-5);
       border-color: var(--color-text-primary);
+    }
+
+    .text-link {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: inherit;
+      text-underline-offset: 4px;
+      padding: 10px 8px;
+    }
+
+    :is(a, button, summary):focus-visible {
+      outline: 3px solid var(--color-terracotta);
+      outline-offset: 3px;
+    }
+
+    /* Music & people */
+    .people-section {
+      padding: 1rem 0 4.5rem;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .people-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .people-list {
+      list-style: none;
+    }
+
+    .people-list a {
+      display: block;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .people-list b {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .people-list a:hover b {
+      text-decoration: underline;
+      text-decoration-color: var(--color-terracotta);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .people-list span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
+    }
+
+    .contact-box {
+      margin-top: 3.5rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-2xl);
+    }
+
+    .contact-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-box p {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 0.5rem 0 1.4rem;
+      max-width: 36em;
+    }
+
+    .contact-main,
+    .contact-more {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-more {
+      list-style: none;
+      gap: 6px 20px;
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-more a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    /* Full index, closed until asked for */
+    .catalog-section {
+      scroll-margin-top: 72px;
+    }
+
+    .catalog-summary {
+      cursor: pointer;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--color-border-default);
+      border-bottom: 1px solid var(--color-border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .catalog-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .catalog-summary::after {
+      content: "+";
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    details[open] > .catalog-summary::after {
+      content: "\2212";
+    }
+
+    details[open] > .catalog-summary {
+      margin-bottom: 2.5rem;
+    }
+
+    .catalog-summary h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .catalog-summary p {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
     }
 
     /* Fan Deck (Feature Cards Fan) */
@@ -424,6 +577,19 @@
       transform: rotate(var(--tilt, 0deg));
       transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
       background-color: var(--fc-bg, var(--color-teal));
+    }
+
+    /* The name's link covers the card; the preview button sits above it */
+    .fc-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .fc-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
 
     .fan-card:hover {
@@ -626,6 +792,7 @@
     /* Section Heading */
     .cat-section {
       margin-bottom: 3.5rem;
+      scroll-margin-top: 90px;
     }
 
     .cat-section-header {
@@ -1060,6 +1227,8 @@
 
     /* Fan Card Preview Trigger */
     .fc-preview-trigger {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1354,6 +1523,10 @@
       color: var(--color-text-muted);
     }
 
+    .footer-bottom-bar a {
+      color: inherit;
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .card-grid {
@@ -1389,6 +1562,22 @@
       }
     }
 
+    @media (max-width: 800px) {
+      .hero-section {
+        padding-top: 2rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-portrait {
+        order: -1;
+        width: min(62vw, 280px);
+        margin-left: 1rem;
+      }
+    }
+
     @media (max-width: 640px) {
       .card-grid {
         grid-template-columns: 1fr;
@@ -1419,6 +1608,10 @@
       .hero-title {
         font-size: 2.5rem;
       }
+
+      .people-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -1445,10 +1638,10 @@
         </a>
 
         <nav class="header-nav" aria-label="Main Navigation">
-          <a href="links.html" class="nav-link" title="Links & thoughts">[ links ]</a>
-          <a href="activity.html" class="nav-link" title="GitHub activity">[ activity ]</a>
           <a href="https://orto.scobrudot.dev/blog/scobru" target="_blank"
             rel="noopener" class="nav-link">[ blog ]</a>
+          <a href="links.html" class="nav-link" title="Links & thoughts">[ links ]</a>
+          <a href="activity.html" class="nav-link" title="GitHub activity">[ activity ]</a>
           <button id="lang-toggle" class="nav-pill-btn" type="button" aria-label="Passa all'italiano">
             <span id="lang-text">[ it ]</span>
           </button>
@@ -1463,22 +1656,21 @@
   <main>
     <!-- Hero Section -->
     <section class="hero-section">
-      <div class="layout-container">
-        <div class="hero-eyebrow">
-          <span data-i18n="heroStatus">P2P Systems · Audio Tech · Open Source</span>
+      <div class="layout-container hero-grid">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">Hi, I'm Francesco Bruno.</h1>
+          <div class="hero-bio">
+            <p data-i18n="heroBio">Online I go by scobru. I write software and make music, often at the same time: synths that play in your browser, ways to swap music without a platform in between, apps that run on your own computer instead of somebody else's server.</p>
+            <p data-i18n="heroWhy">I do it because messages, files and songs should belong to the people who write, keep and play them.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="https://orto.scobrudot.dev/blog/scobru" target="_blank" rel="noopener" class="btn-primary" data-i18n="btnBlog">Read my blog</a>
+            <a href="https://livellosegreto.it/@scobru" target="_blank" rel="me noopener" class="btn-secondary" data-i18n="btnFollow">Follow me on Mastodon</a>
+            <a href="#catalog" class="text-link" data-i18n="btnExplore">All 46 projects</a>
+          </div>
         </div>
-        <h1 class="hero-title" data-i18n="heroTitle">
-          Francesco Bruno.<br />
-          <em>Sistemi P2P &amp; Sintesi Sonora.</em>
-        </h1>
-        <p class="hero-sub" data-i18n="heroSub">
-          Architetture decentralizzate, crittografia peer-to-peer, protocolli federati e strumenti di sintesi
-          generativa.
-        </p>
-        <div class="hero-actions">
-          <a href="#catalog" class="btn-primary" data-i18n="btnExplore">Esplora Progetti (46)</a>
-          <a href="https://github.com/scobru" target="_blank" rel="noopener" class="btn-secondary">GitHub &rarr;</a>
-          <a href="mailto:scobru1988@gmail.com" class="btn-secondary" data-i18n="btnContact">Contattami &rarr;</a>
+        <div class="hero-portrait">
+          <img src="portrait.webp" width="772" height="772" alt="Francesco Bruno, curly hair and moustache, seen on an old TV screen" />
         </div>
       </div>
     </section>
@@ -1487,22 +1679,21 @@
     <section class="fan-section" aria-label="In evidenza">
       <div class="layout-container">
         <div class="fan-section-head">
-          <h2 class="fan-section-title" data-i18n="fanTitle">Progetti in Evidenza</h2>
-          <span class="catalog-count-badge">// flagship 05</span>
+          <h2 class="fan-section-title" data-i18n="fanTitle">Start here</h2>
         </div>
 
         <div class="fan-deck-container">
           <div class="fan-deck">
             <!-- 1. Tunecamp -->
             <div>
-              <a href="https://tunecamp.org/" target="_blank" rel="noopener" class="fan-card fan-card--tunecamp">
+              <div class="fan-card fan-card--tunecamp">
                 <div class="fc-top">
                   <span class="fc-tag">STREAMING P2P</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('tunecamp', 0);">⤢</button>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="openProjectGallery('tunecamp', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Tunecamp</div>
+                  <div class="fc-name"><a href="https://tunecamp.org/" target="_blank" rel="noopener" class="fc-link">Tunecamp</a></div>
                   <p class="fc-claim" data-i18n="claimTunecamp">Streaming musicale decentralizzato e federato senza
                     intermediari.</p>
                 </div>
@@ -1515,19 +1706,19 @@
                     <circle cx="75" cy="28" r="4" fill="currentColor" />
                   </svg>
                 </div>
-              </a>
+              </div>
             </div>
 
             <!-- 2. Viso -->
             <div>
-              <a href="https://github.com/scobru/viso" target="_blank" rel="noopener" class="fan-card fan-card--viso">
+              <div class="fan-card fan-card--viso">
                 <div class="fc-top">
                   <span class="fc-tag">IDENTITY</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('viso', 0);">⤢</button>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="openProjectGallery('viso', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Viso</div>
+                  <div class="fc-name"><a href="https://github.com/scobru/viso" target="_blank" rel="noopener" class="fc-link">Viso</a></div>
                   <p class="fc-claim" data-i18n="claimViso">Un'identità per ogni app Freenet: personas sul tuo nodo, accesso senza condividere chiavi.
                   </p>
                 </div>
@@ -1539,19 +1730,19 @@
                     <path d="M44 20 H78 M68 20 V27 M76 20 V25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                   </svg>
                 </div>
-              </a>
+              </div>
             </div>
 
             <!-- 3. Spore -->
             <div>
-              <a href="https://sporefm.scobrudot.dev/spore/" target="_blank" rel="noopener" class="fan-card fan-card--spore">
+              <div class="fan-card fan-card--spore">
                 <div class="fc-top">
                   <span class="fc-tag">MUSIC DIGGING</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('spore', 0);">⤢</button>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="openProjectGallery('spore', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Spore</div>
+                  <div class="fc-name"><a href="https://sporefm.scobrudot.dev/spore/" target="_blank" rel="noopener" class="fc-link">Spore</a></div>
                   <p class="fc-claim" data-i18n="claimSpore">Scoperta musicale P2P su Freenet: condividi le tue cartelle, cerca nelle librerie altrui, trasmetti una radio live.</p>
                 </div>
                 <div class="fc-art">
@@ -1562,19 +1753,19 @@
                     <circle cx="50" cy="20" r="2.5" fill="currentColor" />
                   </svg>
                 </div>
-              </a>
+              </div>
             </div>
 
             <!-- 4. Sidecamp -->
             <div>
-              <a href="https://www.tunecamp.org/sidecamp.html" target="_blank" rel="noopener" class="fan-card fan-card--sidecamp">
+              <div class="fan-card fan-card--sidecamp">
                 <div class="fc-top">
                   <span class="fc-tag">DESKTOP APP</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('sidecamp', 0);">⤢</button>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="openProjectGallery('sidecamp', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Sidecamp</div>
+                  <div class="fc-name"><a href="https://www.tunecamp.org/sidecamp.html" target="_blank" rel="noopener" class="fc-link">Sidecamp</a></div>
                   <p class="fc-claim" data-i18n="claimSidecamp">Cerca, scarica e registra musica sul tuo computer.</p>
                 </div>
                 <div class="fc-art">
@@ -1584,19 +1775,19 @@
                     <path d="M45 24 L56 33 M70 10 V26 M62 20 L70 28 L78 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </div>
-              </a>
+              </div>
             </div>
 
             <!-- 5. Radica -->
             <div>
-              <a href="https://github.com/scobru/radica" target="_blank" rel="noopener" class="fan-card fan-card--radica">
+              <div class="fan-card fan-card--radica">
                 <div class="fc-top">
                   <span class="fc-tag">P2P SOCIAL</span>
-                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('radica', 0);">⤢</button>
+                  <button class="fc-preview-trigger" type="button" title="Screenshot anteprima" onclick="openProjectGallery('radica', 0);">⤢</button>
                   <span class="fc-glyph">&nearr;</span>
                 </div>
                 <div class="fc-mid">
-                  <div class="fc-name">Radica</div>
+                  <div class="fc-name"><a href="https://github.com/scobru/radica" target="_blank" rel="noopener" class="fc-link">Radica</a></div>
                   <p class="fc-claim" data-i18n="claimRadica">Social network P2P serverless su Freenet con moderazione AI on-device.</p>
                 </div>
                 <div class="fc-art">
@@ -1609,16 +1800,66 @@
                     <circle cx="75" cy="34" r="3.5" stroke="currentColor" stroke-width="2" />
                   </svg>
                 </div>
-              </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Music & people -->
+    <section class="people-section">
+      <div class="layout-container">
+        <div class="people-grid">
+          <div>
+            <h2 class="people-title" data-i18n="musicTitle">My music</h2>
+            <ul class="people-list">
+              <li><a href="https://homologomusic.bandcamp.com" target="_blank" rel="noopener"><b>Homologo</b><span data-i18n="musicHomologo">Songs: pop, electronics and words.</span></a></li>
+              <li><a href="https://fademusik.bandcamp.com" target="_blank" rel="noopener"><b>Fade</b><span data-i18n="musicFade">Electronic music and synths.</span></a></li>
+              <li><a href="https://zimablue.bandcamp.com" target="_blank" rel="noopener"><b>Zima Blue</b><span data-i18n="musicZima">Ambient and experimental soundscapes.</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="people-title" data-i18n="peopleTitle">With other people</h2>
+            <ul class="people-list">
+              <li><a href="https://sudorecords.scobrudot.dev" target="_blank" rel="noopener"><b>Sudo Records</b><span data-i18n="peopleSudo">My record label. It lives on Tunecamp, not on a big platform.</span></a></li>
+              <li><a href="https://tunecamp.org/" target="_blank" rel="noopener"><b>Tunecamp</b><span data-i18n="peopleTunecamp">Put your music online from a place of your own.</span></a></li>
+              <li><a href="https://sporefm.scobrudot.dev" target="_blank" rel="noopener"><b>SporeFM</b><span data-i18n="peopleSporeFM">A radio of free music where everyone hears the same song at once.</span></a></li>
+              <li><a href="https://github.com/scobru/radica" target="_blank" rel="noopener"><b>Radica</b><span data-i18n="peopleRadica">A social network with no server behind it, on Freenet.</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h2 data-i18n="contactTitle">Write to me.</h2>
+          <p data-i18n="contactText">About a project, a record, or just to say hello. And if something I made is useful to you, you can buy me a coffee.</p>
+          <div class="contact-main">
+            <a href="mailto:scobru1988@gmail.com" rel="me" class="btn-primary" data-i18n="btnContact">Send an email</a>
+            <a href="https://buymeacoffee.com/scobru" target="_blank" rel="noopener" class="btn-secondary" data-i18n="btnCoffee">Buy me a coffee</a>
+          </div>
+          <ul class="contact-more">
+            <li><a href="https://github.com/scobru" target="_blank" rel="me noopener">GitHub</a></li>
+            <li><a href="https://twitter.com/scobru1988" target="_blank" rel="me noopener">Twitter / X</a></li>
+            <li><a href="https://livellosegreto.it/@scobru" target="_blank" rel="me noopener">Mastodon</a></li>
+            <li><a href="https://t.me/scobru" target="_blank" rel="me noopener">Telegram</a></li>
+            <li><a href="https://instagram.com/francescobruno" target="_blank" rel="me noopener">Instagram</a></li>
+            <li><a href="https://youtube.com/scobru88" target="_blank" rel="me noopener">YouTube</a></li>
+            <li><a href="https://audius.co/francescobruno" target="_blank" rel="me noopener">Audius</a></li>
+            <li><a href="https://open.spotify.com/playlist/7n27JWYA8ZstzRVkQa6Jo7" target="_blank" rel="me noopener">Spotify</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- All Projects Section (Intel Stage) -->
     <section class="catalog-section" id="catalog">
-      <div class="layout-container">
+      <details class="layout-container" id="catalog-details">
+        <summary class="catalog-summary">
+          <div>
+            <h2 data-i18n="catalogTitle">The whole lab: 46 projects</h2>
+            <p data-i18n="catalogNote">Everything I have built, including what I have stopped working on.</p>
+          </div>
+        </summary>
         <!-- Toolbar & Category Filter Pills -->
         <div class="catalog-toolbar">
           <div class="catalog-filter-group" id="filter-group">
@@ -1641,8 +1882,6 @@
               (6) ]</button>
             <button class="filter-pill" data-filter="art-and-music" type="button" data-i18n="filterArtMusic">[ art &amp;
               music (4) ]</button>
-            <button class="filter-pill" data-filter="contracts" type="button" data-i18n="filterContracts">[ connect (10)
-              ]</button>
             <button class="filter-pill" data-filter="archive" type="button" data-i18n="filterArchive">[ archive (5)
               ]</button>
           </div>
@@ -1652,7 +1891,7 @@
         <!-- Category 01a: Federated -->
         <div class="cat-section" data-cat="federated">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secFederated">[ 01a // Federated ]</span>
+            <span class="cat-section-title" data-i18n="secFederated">Federated</span>
             <span class="catalog-count-badge">1 item</span>
           </div>
           <div class="card-grid">
@@ -1691,7 +1930,7 @@
         <!-- Category 01c: P2P -->
         <div class="cat-section" data-cat="p2p">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secP2P">[ 01c // P2P ]</span>
+            <span class="cat-section-title" data-i18n="secP2P">P2P</span>
             <span class="catalog-count-badge">3 items</span>
           </div>
           <div class="card-grid">
@@ -1794,7 +2033,7 @@
         <!-- Category 01d: Self-hosted -->
         <div class="cat-section" data-cat="self-hosted">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secSelfHosted">[ 01d // Self-hosted ]</span>
+            <span class="cat-section-title" data-i18n="secSelfHosted">Self-hosted</span>
             <span class="catalog-count-badge">3 items</span>
           </div>
           <div class="card-grid">
@@ -1811,8 +2050,8 @@
               <p class="card-desc" data-i18n="descZenosWeb">Self-hosted workspace with E2EE notes, calendar, bookmarks & blog. Opens a live demo</p>
               <div class="card-thumb-preview" id="thumb-preview-orto" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('orto', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'orto', 0);">[ 01 // notes ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'orto', 1);">[ 02 // calendar ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'orto', 0);">notes</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'orto', 1);">calendar</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/orto-notes.png" alt="Orto Notes" class="thumb-img" loading="lazy" />
@@ -1905,7 +2144,7 @@
         <!-- Category 01e: Freenet -->
         <div class="cat-section" data-cat="freenet">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secFreenet">[ 01e // Freenet ]</span>
+            <span class="cat-section-title" data-i18n="secFreenet">Freenet</span>
             <span class="catalog-count-badge">13 items</span>
           </div>
           <p class="cat-section-note" data-i18n="secFreenetNote">Freenet is a new decentralized peer-to-peer network (not the old Freenet, now Hyphanet): apps run on your own node, with no servers. <a href="https://freenet.org" target="_blank" rel="noopener">freenet.org &rarr;</a></p>
@@ -1954,8 +2193,8 @@
               <p class="card-desc" data-i18n="descRadica">100% decentralized, serverless P2P social network on Freenet with on-device AI moderation and cryptographic personas</p>
               <div class="card-thumb-preview" id="thumb-preview-radica" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('radica', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'radica', 0);">[ 01 // feed ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'radica', 1);">[ 02 // chat ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'radica', 0);">feed</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'radica', 1);">chat</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/radica-feed.png" alt="Radica feed" class="thumb-img" loading="lazy" />
@@ -2061,8 +2300,8 @@
               <p class="card-desc" data-i18n="descDistantWorlds">Endless generated planets to explore, with their own creatures and music, shared in a multiplayer galaxy on Freenet</p>
               <div class="card-thumb-preview" id="thumb-preview-distantworlds" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('distantworlds', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'distantworlds', 0);">[ 01 // thaith ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'distantworlds', 1);">[ 02 // quelon ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'distantworlds', 0);">thaith</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'distantworlds', 1);">quelon</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/distant-worlds-thaith.png" alt="Planet Thaith" class="thumb-img" loading="lazy" />
@@ -2296,7 +2535,7 @@
         <!-- Category 02: Protocols & Infra -->
         <div class="cat-section" data-cat="web">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secInfra">[ 02 // Protocols, Web3 &amp; Infra ]</span>
+            <span class="cat-section-title" data-i18n="secInfra">Protocols, Web3 &amp; Infra</span>
             <span class="catalog-count-badge">4 items</span>
           </div>
           <div class="card-grid">
@@ -2392,7 +2631,7 @@
         <!-- Category 02b: AI & Agents -->
         <div class="cat-section" data-cat="ai">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secAI">[ 02b // AI &amp; Agents ]</span>
+            <span class="cat-section-title" data-i18n="secAI">AI &amp; Agents</span>
             <span class="catalog-count-badge">3 items</span>
           </div>
           <div class="card-grid">
@@ -2458,8 +2697,8 @@
               <p class="card-desc" data-i18n="descTrading">Autonomous LLM trading agents on Base, with a coordinator for allocation and risk</p>
               <div class="card-thumb-preview" id="thumb-preview-trading" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('trading', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'trading', 0);">[ 01 // coordinator (live) ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'trading', 1);">[ 02 // landing ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'trading', 0);">coordinator (live)</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'trading', 1);">landing</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/trading-coordinator.png" alt="Intelligent Trading Master Coordinator LIVE" class="thumb-img" loading="lazy" />
@@ -2485,7 +2724,7 @@
         <!-- Category 03: Audio-Tech / Web Instruments -->
         <div class="cat-section" data-cat="audio-instruments">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secAudio">[ 03 // Audio Instruments ]</span>
+            <span class="cat-section-title" data-i18n="secAudio">Audio Instruments</span>
             <span class="catalog-count-badge">4 items</span>
           </div>
           <div class="card-grid">
@@ -2568,8 +2807,8 @@
               <!-- Screenshots Preview -->
               <div class="card-thumb-preview" id="thumb-preview-cabasa" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('cabasa', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'cabasa', 0);">[ 01 // universe ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'cabasa', 1);">[ 02 // active ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'cabasa', 0);">universe</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'cabasa', 1);">active</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/cabasa-universe.png" alt="Cabasa generative universe" class="thumb-img" loading="lazy" />
@@ -2629,8 +2868,8 @@
                 one seed, 4 billion of them</p>
               <div class="card-thumb-preview" id="thumb-preview-eph" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('eph', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'eph', 0);">[ 01 // synth ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'eph', 1);">[ 02 // groovebox ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'eph', 0);">synth</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'eph', 1);">groovebox</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/eph-synth.png" alt="EPH synth" class="thumb-img" loading="lazy" />
@@ -2656,7 +2895,7 @@
         <!-- Category 03b: Audio Processing -->
         <div class="cat-section" data-cat="audio-processing">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secAudioProc">[ 03b // Audio Processing ]</span>
+            <span class="cat-section-title" data-i18n="secAudioProc">Audio Processing</span>
             <span class="catalog-count-badge">6 items</span>
           </div>
           <p class="cat-section-note" data-i18n="secAudioProcNote">Studio-grade VST3 plugins (Himalaya, Sculpt, Pressor2000, Duster) plus on-device tools for voice and video.</p>
@@ -2673,8 +2912,8 @@
                 normalization via WebAssembly &mdash; audio never leaves your device</p>
               <div class="card-thumb-preview" id="thumb-preview-soap" onclick="event.preventDefault(); event.stopPropagation(); openProjectGallery('soap', parseInt(this.dataset.activeIdx||'0'));" title="Visualizza anteprima">
                 <div class="thumb-tabs-bar" onclick="event.stopPropagation();">
-                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'soap', 0);">[ 01 // web app ]</button>
-                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'soap', 1);">[ 02 // plugin ]</button>
+                  <button type="button" class="thumb-tab-btn is-active" onclick="switchCardThumb(this, 'soap', 0);">web app</button>
+                  <button type="button" class="thumb-tab-btn" onclick="switchCardThumb(this, 'soap', 1);">plugin</button>
                 </div>
                 <div class="thumb-media-frame">
                   <img src="screenshots/thumbs/soap-web.png" alt="Soap Voice DSP Web App" class="thumb-img" loading="lazy" />
@@ -2847,7 +3086,7 @@
         <!-- Category 04: Music & Art -->
         <div class="cat-section" data-cat="art-and-music">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secMusic">[ 04 // Music &amp; Art ]</span>
+            <span class="cat-section-title" data-i18n="secMusic">Music &amp; Art</span>
             <span class="catalog-count-badge">4 items</span>
           </div>
           <p class="cat-section-note" data-i18n="secMusicNote">My record label and my music projects under different names.</p>
@@ -2925,96 +3164,10 @@
           </div>
         </div>
 
-        <!-- Category 05: Connect -->
-        <div class="cat-section" data-cat="contracts">
-          <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secConnect">[ 05 // Connect ]</span>
-            <span class="catalog-count-badge">10 links</span>
-          </div>
-          <div class="card-grid">
-            <a href="https://github.com/scobru" target="_blank" rel="me noopener" class="intel-card intel-card--forest">
-              <div class="card-top-row"><span class="card-title">GitHub</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">@scobru</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">CODE</span></div>
-            </a>
-
-            <a href="https://buymeacoffee.com/scobru" target="_blank" rel="noopener"
-              class="intel-card intel-card--terracotta">
-              <div class="card-top-row"><span class="card-title">Buy Me a Coffee</span><span
-                  class="card-src-btn">&rarr;</span></div>
-              <p class="card-desc">Support my work</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">SUPPORT</span></div>
-            </a>
-
-            <a href="https://twitter.com/scobru1988" target="_blank" rel="me noopener"
-              class="intel-card intel-card--sand">
-              <div class="card-top-row"><span class="card-title">Twitter / X</span><span
-                  class="card-src-btn">&rarr;</span></div>
-              <p class="card-desc">@scobru1988</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">SOCIAL</span></div>
-            </a>
-
-            <a href="https://livellosegreto.it/@scobru" target="_blank" rel="me noopener"
-              class="intel-card intel-card--sage">
-              <div class="card-top-row"><span class="card-title">Mastodon</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">@scobru@livellosegreto.it</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">FEDIVERSE</span></div>
-            </a>
-
-            <a href="https://t.me/scobru" target="_blank" rel="me noopener" class="intel-card intel-card--teal">
-              <div class="card-top-row"><span class="card-title">Telegram</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">@scobru</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">CHAT</span></div>
-            </a>
-
-            <a href="https://instagram.com/francescobruno" target="_blank" rel="me noopener"
-              class="intel-card intel-card--dusty-pink">
-              <div class="card-top-row"><span class="card-title">Instagram</span><span
-                  class="card-src-btn">&rarr;</span></div>
-              <p class="card-desc">@francescobruno</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">MEDIA</span></div>
-            </a>
-
-            <a href="https://youtube.com/scobru88" target="_blank" rel="me noopener"
-              class="intel-card intel-card--clay-red">
-              <div class="card-top-row"><span class="card-title">YouTube</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">@scobru88</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">VIDEO</span></div>
-            </a>
-
-            <a href="https://audius.co/francescobruno" target="_blank" rel="me noopener"
-              class="intel-card intel-card--terracotta">
-              <div class="card-top-row"><span class="card-title">Audius</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">francescobruno</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">MUSIC</span></div>
-            </a>
-
-            <a href="https://open.spotify.com/playlist/7n27JWYA8ZstzRVkQa6Jo7" target="_blank" rel="me noopener"
-              class="intel-card intel-card--sage">
-              <div class="card-top-row"><span class="card-title">Spotify</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">Selected Playlist</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">AUDIO</span></div>
-            </a>
-
-            <a href="mailto:scobru1988@gmail.com" rel="me" class="intel-card intel-card--stone">
-              <div class="card-top-row"><span class="card-title">Email</span><span class="card-src-btn">&rarr;</span>
-              </div>
-              <p class="card-desc">scobru1988@gmail.com</p>
-              <div class="card-bottom-row"><span class="card-kind-badge">DIRECT</span></div>
-            </a>
-          </div>
-        </div>
-
         <!-- Category 06: Archive -->
         <div class="cat-section" data-cat="archive" id="archive">
           <div class="cat-section-header">
-            <span class="cat-section-title" data-i18n="secArchive">[ 06 // Archive ]</span>
+            <span class="cat-section-title" data-i18n="secArchive">Archive</span>
             <span class="catalog-count-badge">5 items</span>
           </div>
           <p class="cat-section-note" data-i18n="secArchiveNote">Unmaintained / legacy experiments kept for historical reference (superseded by the Freenet projects).</p>
@@ -3154,7 +3307,7 @@
             </a>
           </div>
         </div>
-      </div>
+      </details>
     </section>
   </main>
 
@@ -3223,7 +3376,6 @@
       </div>
 
       <div class="footer-bottom-bar">
-        <span data-i18n="sysStatus">// 46 items indexed · system: online</span>
         <span>&copy; <span id="current-year"></span> Francesco Bruno</span>
         <span data-i18n="footHtml"><a href="/html/">Plain HTML version</a></span>
       </div>
@@ -3277,11 +3429,28 @@
         en: {
           siteTitle: 'Francesco Bruno — scobru',
           metaDesc: 'Francesco Bruno (scobru) — developer & sound designer. Decentralized apps, P2P, creative technology, and electronic music.',
-          heroStatus: 'P2P Systems · Audio Tech · Open Source',
-          heroTitle: 'Francesco Bruno.<br /><em>P2P Systems &amp; Audio Synthesis.</em>',
-          heroSub: 'Decentralized architectures, peer-to-peer cryptography, federated protocols, and generative audio synthesis.',
-          btnExplore: 'Explore Projects (46) ↓',
-          fanTitle: 'Featured Projects',
+          heroTitle: 'Hi, I\'m Francesco Bruno.',
+          heroBio: 'Online I go by scobru. I write software and make music, often at the same time: synths that play in your browser, ways to swap music without a platform in between, apps that run on your own computer instead of somebody else\'s server.',
+          heroWhy: 'I do it because messages, files and songs should belong to the people who write, keep and play them.',
+          btnBlog: 'Read my blog',
+          btnFollow: 'Follow me on Mastodon',
+          btnExplore: 'All 46 projects',
+          musicTitle: 'My music',
+          peopleTitle: 'With other people',
+          musicHomologo: 'Songs: pop, electronics and words.',
+          musicFade: 'Electronic music and synths.',
+          musicZima: 'Ambient and experimental soundscapes.',
+          peopleSudo: 'My record label. It lives on Tunecamp, not on a big platform.',
+          peopleTunecamp: 'Put your music online from a place of your own.',
+          peopleSporeFM: 'A radio of free music where everyone hears the same song at once.',
+          peopleRadica: 'A social network with no server behind it, on Freenet.',
+          contactTitle: 'Write to me.',
+          contactText: 'About a project, a record, or just to say hello. And if something I made is useful to you, you can buy me a coffee.',
+          btnContact: 'Send an email',
+          btnCoffee: 'Buy me a coffee',
+          catalogTitle: 'The whole lab: 46 projects',
+          catalogNote: 'Everything I have built, including what I have stopped working on.',
+          fanTitle: 'Start here',
           claimTunecamp: 'Decentralized federated music streaming without intermediaries.',
           claimViso: 'One identity for every Freenet app: personas on your node, sign in without sharing a key.',
           claimLinda: 'Serverless P2P encrypted messenger on Holepunch stack.',
@@ -3302,26 +3471,23 @@
           filterAI: '[ ai & agents (3) ]',
           filterAudioInstruments: '[ audio-instruments (4) ]',
           filterArtMusic: '[ art & music (4) ]',
-          filterContracts: '[ connect (10) ]',
           filterArchive: '[ archive (5) ]',
           filterAudioProcessing: '[ audio-processing (6) ]',
-          secFederated: '[ 01a // Federated ]',
-          secSelfHosted: '[ 01d // Self-hosted ]',
-          secP2P: '[ 01c // P2P ]',
-          secInfra: '[ 02 // Protocols, Web3 & Infra ]',
-          secAI: '[ 02b // AI & Agents ]',
-          secAudio: '[ 03 // Audio Instruments ]',
-          secMusic: '[ 04 // Music & Art ]',
-          secConnect: '[ 05 // Connect ]',
-          secArchive: '[ 06 // Archive ]',
-          secFreenet: '[ 01e // Freenet ]',
+          secFederated: 'Federated',
+          secSelfHosted: 'Self-hosted',
+          secP2P: 'P2P',
+          secInfra: 'Protocols, Web3 & Infra',
+          secAI: 'AI & Agents',
+          secAudio: 'Audio Instruments',
+          secMusic: 'Music & Art',
+          secArchive: 'Archive',
+          secFreenet: 'Freenet',
           secFreenetNote: 'Freenet is a new decentralized peer-to-peer network (not the old Freenet, now Hyphanet): apps run on your own node, with no servers. <a href="https://freenet.org" target="_blank" rel="noopener">freenet.org &rarr;</a>',
           secAudioProcNote: 'Studio-grade VST3 plugins (Himalaya, Sculpt, Pressor2000, Duster) plus on-device tools for voice and video.',
           secMusicNote: 'My record label and my music projects under different names.',
-          btnContact: 'Contact me &rarr;',
           footHtml: '<a href="/html/">Plain HTML version</a>',
           secArchiveNote: 'Unmaintained / legacy experiments kept read-only for historical reference (superseded by the Freenet projects).',
-          secAudioProc: '[ 03b // Audio Processing ]',
+          secAudioProc: 'Audio Processing',
           descTunecamp: 'Decentralized music streaming',
           descNullroute: 'EVM stealth payment hub',
           descZenosWeb: 'Self-hosted workspace and Freenet dApp with E2EE notes, calendar, bookmarks & blog. Opens a live demo',
@@ -3379,7 +3545,6 @@
           fColP2p: 'P2P & Web3',
           fColAudio: 'Audio & Tools',
           fColConnect: 'Network',
-          sysStatus: '// 46 items indexed · 5 archived · system: online',
           langToggle: '[ it ]',
           langAria: "Passa all'italiano",
           themeDark: '[ dark ]',
@@ -3389,11 +3554,28 @@
         it: {
           siteTitle: 'Francesco Bruno — scobru',
           metaDesc: 'Francesco Bruno (scobru) — sviluppatore & sound designer. App decentralizzate, P2P, creative technology e musica elettronica.',
-          heroStatus: 'Sistemi P2P · Audio Tech · Open Source',
-          heroTitle: 'Francesco Bruno.<br /><em>Sistemi P2P &amp; Sintesi Sonora.</em>',
-          heroSub: 'Architetture decentralizzate, crittografia peer-to-peer, protocolli federati e sintesi audio generativa.',
-          btnExplore: 'Esplora Progetti (46) ↓',
-          fanTitle: 'Progetti in Evidenza',
+          heroTitle: 'Ciao, sono Francesco Bruno.',
+          heroBio: 'In rete mi chiamo scobru. Scrivo software e faccio musica, spesso insieme: synth che suonano nel browser, modi per scambiarsi musica senza una piattaforma di mezzo, app che girano sul tuo computer invece che sul server di qualcun altro.',
+          heroWhy: 'Lo faccio perché messaggi, file e canzoni dovrebbero restare di chi li scrive, li conserva e li suona.',
+          btnBlog: 'Leggi il mio blog',
+          btnFollow: 'Seguimi su Mastodon',
+          btnExplore: 'Tutti i 46 progetti',
+          musicTitle: 'La mia musica',
+          peopleTitle: 'Insieme ad altri',
+          musicHomologo: 'Canzoni: pop, elettronica e parole.',
+          musicFade: 'Musica elettronica e synth.',
+          musicZima: 'Ambient e paesaggi sonori sperimentali.',
+          peopleSudo: 'La mia etichetta. Vive su Tunecamp, non su una grande piattaforma.',
+          peopleTunecamp: 'Per mettere online la tua musica da casa tua, e farla seguire a chi vuole.',
+          peopleSporeFM: 'Una radio di musica libera: tutti sentono la stessa canzone nello stesso momento.',
+          peopleRadica: 'Un social network senza server alle spalle, su Freenet.',
+          contactTitle: 'Scrivimi.',
+          contactText: 'Per un progetto, per un disco o solo per un saluto. E se qualcosa che ho fatto ti è utile, puoi offrirmi un caffè.',
+          btnContact: 'Manda un\'email',
+          btnCoffee: 'Offrimi un caffè',
+          catalogTitle: 'Tutto il laboratorio: 46 progetti',
+          catalogNote: 'Tutto quello che ho costruito, compreso ciò che non porto più avanti.',
+          fanTitle: 'Comincia da qui',
           claimTunecamp: 'Streaming musicale decentralizzato e federato senza intermediari.',
           claimViso: 'Un\'identità per ogni app Freenet: personas sul tuo nodo, accesso senza condividere chiavi.',
           claimLinda: 'Messaggistica cifrata P2P serverless su stack Holepunch.',
@@ -3414,26 +3596,23 @@
           filterAI: '[ ai & agenti (3) ]',
           filterAudioInstruments: '[ audio-instruments (4) ]',
           filterArtMusic: '[ musica & arte (4) ]',
-          filterContracts: '[ contatti (10) ]',
           filterArchive: '[ archivio (5) ]',
           filterAudioProcessing: '[ audio-processing (6) ]',
-          secFederated: '[ 01a // Federate ]',
-          secSelfHosted: '[ 01d // Self-hosted ]',
-          secP2P: '[ 01c // P2P ]',
-          secInfra: '[ 02 // Protocolli, Web3 & Infra ]',
-          secAI: '[ 02b // AI & Agenti ]',
-          secAudio: '[ 03 // Audio Instruments ]',
-          secMusic: '[ 04 // Musica & Arte ]',
-          secConnect: '[ 05 // Contatti ]',
-          secArchive: '[ 06 // Archivio ]',
-          secFreenet: '[ 01e // Freenet ]',
+          secFederated: 'Federate',
+          secSelfHosted: 'Self-hosted',
+          secP2P: 'P2P',
+          secInfra: 'Protocolli, Web3 & Infra',
+          secAI: 'AI & Agenti',
+          secAudio: 'Audio Instruments',
+          secMusic: 'Musica & Arte',
+          secArchive: 'Archivio',
+          secFreenet: 'Freenet',
           secFreenetNote: 'Freenet è una nuova rete peer-to-peer decentralizzata (non il vecchio Freenet, oggi Hyphanet): le app girano sul tuo nodo, senza server. <a href="https://freenet.org" target="_blank" rel="noopener">freenet.org &rarr;</a>',
           secAudioProcNote: 'Plugin VST3 da studio (Himalaya, Sculpt, Pressor2000, Duster) e strumenti on-device per voce e video.',
           secMusicNote: 'La mia etichetta e i miei progetti musicali, con nomi diversi.',
-          btnContact: 'Contattami &rarr;',
           footHtml: '<a href="/html/it.html">Versione solo HTML</a>',
           secArchiveNote: 'Esperimenti legacy non più mantenuti, conservati in sola lettura come riferimento storico (superati dai progetti Freenet).',
-          secAudioProc: '[ 03b // Audio Processing ]',
+          secAudioProc: 'Audio Processing',
           descTunecamp: 'Streaming musicale decentralizzato',
           descNullroute: 'Hub di pagamenti stealth per EVM',
           descZenosWeb: 'Workspace self-hosted e dApp Freenet con note cifrate E2EE, calendario, segnalibri e blog. Apre una demo live',
@@ -3491,7 +3670,6 @@
           fColP2p: 'P2P & Web3',
           fColAudio: 'Audio & Strumenti',
           fColConnect: 'Contatti',
-          sysStatus: '// 46 elementi indicizzati · 5 archiviati · sistema: online',
           langToggle: '[ en ]',
           langAria: 'Switch to English',
           themeDark: '[ scuro ]',
@@ -3580,7 +3758,6 @@
       function updateCounts() {
         const countIn = sel => document.querySelectorAll(sel + ' .intel-card').length;
         const total = countIn('.cat-section');
-        const projects = total - countIn('.cat-section[data-cat="contracts"]');
         const setNum = (el, n) => { if (el) el.innerHTML = el.innerHTML.replace(/\d+/, n); };
         document.querySelectorAll('#filter-group .filter-pill').forEach(btn => {
           const cat = btn.getAttribute('data-filter');
@@ -3590,9 +3767,20 @@
         document.querySelectorAll('.cat-section').forEach(sec => {
           setNum(sec.querySelector('.cat-section-header .catalog-count-badge'), sec.querySelectorAll('.intel-card').length);
         });
-        setNum(document.querySelector('[data-i18n="btnExplore"]'), projects);
-        setNum(document.querySelector('[data-i18n="sysStatus"]'), projects);
+        setNum(document.querySelector('[data-i18n="btnExplore"]'), total);
+        setNum(document.querySelector('[data-i18n="catalogTitle"]'), total);
       }
+
+      // Links into the index open it first
+      const catalogDetails = document.getElementById('catalog-details');
+      function openCatalogForHash() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target || !target.closest('#catalog')) return;
+        catalogDetails.open = true;
+        target.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openCatalogForHash);
+      document.querySelector('[data-i18n="btnExplore"]').addEventListener('click', () => { catalogDetails.open = true; });
 
       // Filtering
       let currentFilter = 'all';
@@ -3624,6 +3812,7 @@
       // Init
       applyTheme(getCurrentTheme(), false);
       applyLang(currentLang, false);
+      openCatalogForHash();
 
       if (toggleBtn) {
         toggleBtn.addEventListener('click', function () {
